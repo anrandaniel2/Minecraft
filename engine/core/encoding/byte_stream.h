@@ -126,6 +126,11 @@ public:
         buf_.insert(buf_.end(), p, p + n);
     }
     void raw(const std::vector<uint8_t>& v) { buf_.insert(buf_.end(), v.begin(), v.end()); }
+    // Patch a little-endian u16 previously written at absolute offset `pos`.
+    void patch_u16(size_t pos, uint16_t v) {
+        buf_[pos] = (uint8_t)(v & 0xFF);
+        buf_[pos + 1] = (uint8_t)(v >> 8);
+    }
 
     void string(const std::string& s) {
         write_varuint32(*this, (uint32_t)s.size());

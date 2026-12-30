@@ -111,6 +111,8 @@ endif()
 # OBS_CORE_SOURCES at CMakeLists.txt:51 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/user/Minecraft/networking/*.cpp")
 set(OLD_GLOB
+  "/home/user/Minecraft/networking/raknet/raknet_client.cpp"
+  "/home/user/Minecraft/networking/raknet/udp_transport.cpp"
   )
 if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   message("-- GLOB mismatch!")
@@ -144,6 +146,7 @@ set(OLD_GLOB
   "/home/user/Minecraft/tests/test_lighting.cpp"
   "/home/user/Minecraft/tests/test_math.cpp"
   "/home/user/Minecraft/tests/test_meshing.cpp"
+  "/home/user/Minecraft/tests/test_raknet.cpp"
   "/home/user/Minecraft/tests/test_world.cpp"
   )
 if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")

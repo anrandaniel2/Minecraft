@@ -56,8 +56,6 @@ build CMakeFiles/obsidian_core.dir/engine/core/build_info.cpp.o: CXX_COMPILER__o
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/engine/core
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_core.dir/obsidian_core.pdb
-  TARGET_PDB = libobsidian_core.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
 
 build CMakeFiles/obsidian_core.dir/engine/core/encoding/inflate.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/engine/core/encoding/inflate.cpp || cmake_object_order_depends_target_obsidian_core
@@ -67,8 +65,6 @@ build CMakeFiles/obsidian_core.dir/engine/core/encoding/inflate.cpp.o: CXX_COMPI
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/engine/core/encoding
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_core.dir/obsidian_core.pdb
-  TARGET_PDB = libobsidian_core.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
 
 build CMakeFiles/obsidian_core.dir/engine/logging/logger.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/engine/logging/logger.cpp || cmake_object_order_depends_target_obsidian_core
@@ -78,8 +74,6 @@ build CMakeFiles/obsidian_core.dir/engine/logging/logger.cpp.o: CXX_COMPILER__ob
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/engine/logging
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_core.dir/obsidian_core.pdb
-  TARGET_PDB = libobsidian_core.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
 
 build CMakeFiles/obsidian_core.dir/gameplay/interaction/block_interaction.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/gameplay/interaction/block_interaction.cpp || cmake_object_order_depends_target_obsidian_core
@@ -89,8 +83,6 @@ build CMakeFiles/obsidian_core.dir/gameplay/interaction/block_interaction.cpp.o:
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/gameplay/interaction
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_core.dir/obsidian_core.pdb
-  TARGET_PDB = libobsidian_core.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
 
 build CMakeFiles/obsidian_core.dir/gameplay/inventory/inventory.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/gameplay/inventory/inventory.cpp || cmake_object_order_depends_target_obsidian_core
@@ -100,8 +92,6 @@ build CMakeFiles/obsidian_core.dir/gameplay/inventory/inventory.cpp.o: CXX_COMPI
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/gameplay/inventory
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_core.dir/obsidian_core.pdb
-  TARGET_PDB = libobsidian_core.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
 
 build CMakeFiles/obsidian_core.dir/gameplay/physics/collision.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/gameplay/physics/collision.cpp || cmake_object_order_depends_target_obsidian_core
@@ -111,8 +101,6 @@ build CMakeFiles/obsidian_core.dir/gameplay/physics/collision.cpp.o: CXX_COMPILE
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/gameplay/physics
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_core.dir/obsidian_core.pdb
-  TARGET_PDB = libobsidian_core.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
 
 build CMakeFiles/obsidian_core.dir/gameplay/player/player.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/gameplay/player/player.cpp || cmake_object_order_depends_target_obsidian_core
@@ -122,8 +110,24 @@ build CMakeFiles/obsidian_core.dir/gameplay/player/player.cpp.o: CXX_COMPILER__o
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/gameplay/player
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_core.dir/obsidian_core.pdb
-  TARGET_PDB = libobsidian_core.pdb
+  TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
+
+build CMakeFiles/obsidian_core.dir/networking/raknet/raknet_client.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/networking/raknet/raknet_client.cpp || cmake_object_order_depends_target_obsidian_core
+  CONFIG = RelWithDebInfo
+  DEP_FILE = CMakeFiles/obsidian_core.dir/networking/raknet/raknet_client.cpp.o.d
+  FLAGS = -O2 -g -DNDEBUG -std=c++20 -Wall -Wextra
+  INCLUDES = -I/home/user/Minecraft
+  OBJECT_DIR = CMakeFiles/obsidian_core.dir
+  OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/networking/raknet
+  TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
+
+build CMakeFiles/obsidian_core.dir/networking/raknet/udp_transport.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/networking/raknet/udp_transport.cpp || cmake_object_order_depends_target_obsidian_core
+  CONFIG = RelWithDebInfo
+  DEP_FILE = CMakeFiles/obsidian_core.dir/networking/raknet/udp_transport.cpp.o.d
+  FLAGS = -O2 -g -DNDEBUG -std=c++20 -Wall -Wextra
+  INCLUDES = -I/home/user/Minecraft
+  OBJECT_DIR = CMakeFiles/obsidian_core.dir
+  OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/networking/raknet
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
 
 build CMakeFiles/obsidian_core.dir/world/biomes/biome.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/world/biomes/biome.cpp || cmake_object_order_depends_target_obsidian_core
@@ -133,8 +137,6 @@ build CMakeFiles/obsidian_core.dir/world/biomes/biome.cpp.o: CXX_COMPILER__obsid
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/world/biomes
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_core.dir/obsidian_core.pdb
-  TARGET_PDB = libobsidian_core.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
 
 build CMakeFiles/obsidian_core.dir/world/blocks/block_registry.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/world/blocks/block_registry.cpp || cmake_object_order_depends_target_obsidian_core
@@ -144,8 +146,6 @@ build CMakeFiles/obsidian_core.dir/world/blocks/block_registry.cpp.o: CXX_COMPIL
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/world/blocks
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_core.dir/obsidian_core.pdb
-  TARGET_PDB = libobsidian_core.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
 
 build CMakeFiles/obsidian_core.dir/world/chunks/chunk_decoder.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/world/chunks/chunk_decoder.cpp || cmake_object_order_depends_target_obsidian_core
@@ -155,8 +155,6 @@ build CMakeFiles/obsidian_core.dir/world/chunks/chunk_decoder.cpp.o: CXX_COMPILE
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/world/chunks
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_core.dir/obsidian_core.pdb
-  TARGET_PDB = libobsidian_core.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
 
 build CMakeFiles/obsidian_core.dir/world/lighting/light_propagator.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/world/lighting/light_propagator.cpp || cmake_object_order_depends_target_obsidian_core
@@ -166,8 +164,6 @@ build CMakeFiles/obsidian_core.dir/world/lighting/light_propagator.cpp.o: CXX_CO
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/world/lighting
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_core.dir/obsidian_core.pdb
-  TARGET_PDB = libobsidian_core.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
 
 build CMakeFiles/obsidian_core.dir/world/meshing/block_geometry.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/world/meshing/block_geometry.cpp || cmake_object_order_depends_target_obsidian_core
@@ -177,8 +173,6 @@ build CMakeFiles/obsidian_core.dir/world/meshing/block_geometry.cpp.o: CXX_COMPI
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/world/meshing
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_core.dir/obsidian_core.pdb
-  TARGET_PDB = libobsidian_core.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
 
 build CMakeFiles/obsidian_core.dir/world/meshing/chunk_pipeline.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/world/meshing/chunk_pipeline.cpp || cmake_object_order_depends_target_obsidian_core
@@ -188,8 +182,6 @@ build CMakeFiles/obsidian_core.dir/world/meshing/chunk_pipeline.cpp.o: CXX_COMPI
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/world/meshing
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_core.dir/obsidian_core.pdb
-  TARGET_PDB = libobsidian_core.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
 
 build CMakeFiles/obsidian_core.dir/world/meshing/section_mesher.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/world/meshing/section_mesher.cpp || cmake_object_order_depends_target_obsidian_core
@@ -199,8 +191,6 @@ build CMakeFiles/obsidian_core.dir/world/meshing/section_mesher.cpp.o: CXX_COMPI
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/world/meshing
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_core.dir/obsidian_core.pdb
-  TARGET_PDB = libobsidian_core.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
 
 
@@ -211,15 +201,14 @@ build CMakeFiles/obsidian_core.dir/world/meshing/section_mesher.cpp.o: CXX_COMPI
 #############################################
 # Link the static library libobsidian_core.a
 
-build libobsidian_core.a: CXX_STATIC_LIBRARY_LINKER__obsidian_core_RelWithDebInfo CMakeFiles/obsidian_core.dir/engine/core/build_info.cpp.o CMakeFiles/obsidian_core.dir/engine/core/encoding/inflate.cpp.o CMakeFiles/obsidian_core.dir/engine/logging/logger.cpp.o CMakeFiles/obsidian_core.dir/gameplay/interaction/block_interaction.cpp.o CMakeFiles/obsidian_core.dir/gameplay/inventory/inventory.cpp.o CMakeFiles/obsidian_core.dir/gameplay/physics/collision.cpp.o CMakeFiles/obsidian_core.dir/gameplay/player/player.cpp.o CMakeFiles/obsidian_core.dir/world/biomes/biome.cpp.o CMakeFiles/obsidian_core.dir/world/blocks/block_registry.cpp.o CMakeFiles/obsidian_core.dir/world/chunks/chunk_decoder.cpp.o CMakeFiles/obsidian_core.dir/world/lighting/light_propagator.cpp.o CMakeFiles/obsidian_core.dir/world/meshing/block_geometry.cpp.o CMakeFiles/obsidian_core.dir/world/meshing/chunk_pipeline.cpp.o CMakeFiles/obsidian_core.dir/world/meshing/section_mesher.cpp.o
+build libobsidian_core.a: CXX_STATIC_LIBRARY_LINKER__obsidian_core_RelWithDebInfo CMakeFiles/obsidian_core.dir/engine/core/build_info.cpp.o CMakeFiles/obsidian_core.dir/engine/core/encoding/inflate.cpp.o CMakeFiles/obsidian_core.dir/engine/logging/logger.cpp.o CMakeFiles/obsidian_core.dir/gameplay/interaction/block_interaction.cpp.o CMakeFiles/obsidian_core.dir/gameplay/inventory/inventory.cpp.o CMakeFiles/obsidian_core.dir/gameplay/physics/collision.cpp.o CMakeFiles/obsidian_core.dir/gameplay/player/player.cpp.o CMakeFiles/obsidian_core.dir/networking/raknet/raknet_client.cpp.o CMakeFiles/obsidian_core.dir/networking/raknet/udp_transport.cpp.o CMakeFiles/obsidian_core.dir/world/biomes/biome.cpp.o CMakeFiles/obsidian_core.dir/world/blocks/block_registry.cpp.o CMakeFiles/obsidian_core.dir/world/chunks/chunk_decoder.cpp.o CMakeFiles/obsidian_core.dir/world/lighting/light_propagator.cpp.o CMakeFiles/obsidian_core.dir/world/meshing/block_geometry.cpp.o CMakeFiles/obsidian_core.dir/world/meshing/chunk_pipeline.cpp.o CMakeFiles/obsidian_core.dir/world/meshing/section_mesher.cpp.o
   CONFIG = RelWithDebInfo
   LANGUAGE_COMPILE_FLAGS = -O2 -g -DNDEBUG
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_core.dir/obsidian_core.pdb
   TARGET_FILE = libobsidian_core.a
-  TARGET_PDB = libobsidian_core.pdb
+  TARGET_PDB = obsidian_core.a.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
 
 # =============================================================================
@@ -238,8 +227,6 @@ build CMakeFiles/obsidian_tests.dir/tests/main.cpp.o: CXX_COMPILER__obsidian_tes
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_tests.dir/
-  TARGET_PDB = obsidian_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_tests.dir
 
 build CMakeFiles/obsidian_tests.dir/tests/test_chunk_decoder.cpp.o: CXX_COMPILER__obsidian_tests_unscanned_RelWithDebInfo /home/user/Minecraft/tests/test_chunk_decoder.cpp || cmake_object_order_depends_target_obsidian_tests
@@ -249,8 +236,6 @@ build CMakeFiles/obsidian_tests.dir/tests/test_chunk_decoder.cpp.o: CXX_COMPILER
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_tests.dir/
-  TARGET_PDB = obsidian_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_tests.dir
 
 build CMakeFiles/obsidian_tests.dir/tests/test_engine.cpp.o: CXX_COMPILER__obsidian_tests_unscanned_RelWithDebInfo /home/user/Minecraft/tests/test_engine.cpp || cmake_object_order_depends_target_obsidian_tests
@@ -260,8 +245,6 @@ build CMakeFiles/obsidian_tests.dir/tests/test_engine.cpp.o: CXX_COMPILER__obsid
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_tests.dir/
-  TARGET_PDB = obsidian_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_tests.dir
 
 build CMakeFiles/obsidian_tests.dir/tests/test_gameplay.cpp.o: CXX_COMPILER__obsidian_tests_unscanned_RelWithDebInfo /home/user/Minecraft/tests/test_gameplay.cpp || cmake_object_order_depends_target_obsidian_tests
@@ -271,8 +254,6 @@ build CMakeFiles/obsidian_tests.dir/tests/test_gameplay.cpp.o: CXX_COMPILER__obs
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_tests.dir/
-  TARGET_PDB = obsidian_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_tests.dir
 
 build CMakeFiles/obsidian_tests.dir/tests/test_inflate.cpp.o: CXX_COMPILER__obsidian_tests_unscanned_RelWithDebInfo /home/user/Minecraft/tests/test_inflate.cpp || cmake_object_order_depends_target_obsidian_tests
@@ -282,8 +263,6 @@ build CMakeFiles/obsidian_tests.dir/tests/test_inflate.cpp.o: CXX_COMPILER__obsi
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_tests.dir/
-  TARGET_PDB = obsidian_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_tests.dir
 
 build CMakeFiles/obsidian_tests.dir/tests/test_lighting.cpp.o: CXX_COMPILER__obsidian_tests_unscanned_RelWithDebInfo /home/user/Minecraft/tests/test_lighting.cpp || cmake_object_order_depends_target_obsidian_tests
@@ -293,8 +272,6 @@ build CMakeFiles/obsidian_tests.dir/tests/test_lighting.cpp.o: CXX_COMPILER__obs
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_tests.dir/
-  TARGET_PDB = obsidian_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_tests.dir
 
 build CMakeFiles/obsidian_tests.dir/tests/test_math.cpp.o: CXX_COMPILER__obsidian_tests_unscanned_RelWithDebInfo /home/user/Minecraft/tests/test_math.cpp || cmake_object_order_depends_target_obsidian_tests
@@ -304,8 +281,6 @@ build CMakeFiles/obsidian_tests.dir/tests/test_math.cpp.o: CXX_COMPILER__obsidia
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_tests.dir/
-  TARGET_PDB = obsidian_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_tests.dir
 
 build CMakeFiles/obsidian_tests.dir/tests/test_meshing.cpp.o: CXX_COMPILER__obsidian_tests_unscanned_RelWithDebInfo /home/user/Minecraft/tests/test_meshing.cpp || cmake_object_order_depends_target_obsidian_tests
@@ -315,8 +290,15 @@ build CMakeFiles/obsidian_tests.dir/tests/test_meshing.cpp.o: CXX_COMPILER__obsi
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_tests.dir/
-  TARGET_PDB = obsidian_tests.pdb
+  TARGET_SUPPORT_DIR = CMakeFiles/obsidian_tests.dir
+
+build CMakeFiles/obsidian_tests.dir/tests/test_raknet.cpp.o: CXX_COMPILER__obsidian_tests_unscanned_RelWithDebInfo /home/user/Minecraft/tests/test_raknet.cpp || cmake_object_order_depends_target_obsidian_tests
+  CONFIG = RelWithDebInfo
+  DEP_FILE = CMakeFiles/obsidian_tests.dir/tests/test_raknet.cpp.o.d
+  FLAGS = -O2 -g -DNDEBUG -std=c++20 -Wall -Wextra
+  INCLUDES = -I/home/user/Minecraft
+  OBJECT_DIR = CMakeFiles/obsidian_tests.dir
+  OBJECT_FILE_DIR = CMakeFiles/obsidian_tests.dir/tests
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_tests.dir
 
 build CMakeFiles/obsidian_tests.dir/tests/test_world.cpp.o: CXX_COMPILER__obsidian_tests_unscanned_RelWithDebInfo /home/user/Minecraft/tests/test_world.cpp || cmake_object_order_depends_target_obsidian_tests
@@ -326,8 +308,6 @@ build CMakeFiles/obsidian_tests.dir/tests/test_world.cpp.o: CXX_COMPILER__obsidi
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/obsidian_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_tests.dir/
-  TARGET_PDB = obsidian_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_tests.dir
 
 
@@ -338,16 +318,15 @@ build CMakeFiles/obsidian_tests.dir/tests/test_world.cpp.o: CXX_COMPILER__obsidi
 #############################################
 # Link the executable obsidian_tests
 
-build obsidian_tests: CXX_EXECUTABLE_LINKER__obsidian_tests_RelWithDebInfo CMakeFiles/obsidian_tests.dir/tests/main.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_chunk_decoder.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_engine.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_gameplay.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_inflate.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_lighting.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_math.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_meshing.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_world.cpp.o | libobsidian_core.a || libobsidian_core.a
+build obsidian_tests: CXX_EXECUTABLE_LINKER__obsidian_tests_RelWithDebInfo CMakeFiles/obsidian_tests.dir/tests/main.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_chunk_decoder.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_engine.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_gameplay.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_inflate.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_lighting.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_math.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_meshing.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_raknet.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_world.cpp.o | libobsidian_core.a || libobsidian_core.a
   CONFIG = RelWithDebInfo
   FLAGS = -O2 -g -DNDEBUG
   LINK_LIBRARIES = libobsidian_core.a
   OBJECT_DIR = CMakeFiles/obsidian_tests.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = CMakeFiles/obsidian_tests.dir/
   TARGET_FILE = obsidian_tests
-  TARGET_PDB = obsidian_tests.pdb
+  TARGET_PDB = obsidian_tests.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_tests.dir
 
 
@@ -439,14 +418,14 @@ build /home/user/Minecraft/build/CMakeFiles/cmake.verify_globs: VERIFY_GLOBS | /
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja /home/user/Minecraft/build/cmake_install.cmake /home/user/Minecraft/build/CTestTestfile.cmake: RERUN_CMAKE /home/user/Minecraft/build/CMakeFiles/cmake.verify_globs | /home/user/Minecraft/CMakeLists.txt /home/user/Minecraft/build/CMakeFiles/VerifyGlobs.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeCXXCompiler.cmake.in /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeCXXCompilerABI.cpp /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeCXXInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeCommonLanguageInclude.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeCompilerIdDetection.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompilerABI.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompilerSupport.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineSystem.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeGenericSystem.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeInitializeConfigs.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeLanguageInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeNinjaFindMake.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeParseImplicitIncludeInfo.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeParseImplicitLinkInfo.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeParseLibraryArchitecture.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeSystem.cmake.in /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeSystemSpecificInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeSystemSpecificInitialize.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeTestCXXCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeTestCompilerCommon.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CheckCXXSourceCompiles.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CheckIncludeFileCXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CheckLibraryExists.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/ADSP-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/ARMCC-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/ARMClang-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/AdaptiveCpp-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/AppleClang-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Borland-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Clang-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Clang-DetermineCompilerInternal.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Cray-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/CrayClang-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/DPClang-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Diab-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Embarcadero-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Fujitsu-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GHS-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GNU-CXX-CXXImportStd.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GNU-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GNU-FindBinUtils.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/HP-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/IAR-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Intel-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/MSVC-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/NVHPC-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/NVIDIA-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/OrangeC-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/PGI-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/PathScale-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/PellesC-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Renesas-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/SCO-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/TI-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/TIClang-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Tasking-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Watcom-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/XL-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/FindPackageHandleStandardArgs.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/FindPackageMessage.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/FindThreads.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/GNUInstallDirs.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CMakeDetermineLinkerId.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CMakeInspectCXXLinker.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CheckCommon.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CheckSourceCompiles.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/FeatureTesting.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Linker/GNU-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Linker/GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linker/GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linker/Linux-GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux-Determine-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux-GNU-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux-GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux-Initialize.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.5.2/CMakeCXXCompiler.cmake CMakeFiles/4.5.2/CMakeSystem.cmake
+build build.ninja /home/user/Minecraft/build/cmake_install.cmake /home/user/Minecraft/build/CTestTestfile.cmake: RERUN_CMAKE /home/user/Minecraft/build/CMakeFiles/cmake.verify_globs | /home/user/Minecraft/CMakeLists.txt /home/user/Minecraft/build/CMakeFiles/VerifyGlobs.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeCXXInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeCommonLanguageInclude.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeGenericSystem.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeInitializeConfigs.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeLanguageInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeSystemSpecificInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeSystemSpecificInitialize.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CheckCXXSourceCompiles.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CheckIncludeFileCXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CheckLibraryExists.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GNU-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/FindPackageHandleStandardArgs.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/FindPackageMessage.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/FindThreads.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/GNUInstallDirs.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CheckCommon.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CheckSourceCompiles.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Linker/GNU-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Linker/GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linker/GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linker/Linux-GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux-GNU-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux-GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux-Initialize.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.5.2/CMakeCXXCompiler.cmake CMakeFiles/4.5.2/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build /home/user/Minecraft/CMakeLists.txt /home/user/Minecraft/build/CMakeFiles/VerifyGlobs.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeCXXCompiler.cmake.in /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeCXXCompilerABI.cpp /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeCXXInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeCommonLanguageInclude.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeCompilerIdDetection.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompilerABI.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompilerSupport.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineSystem.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeGenericSystem.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeInitializeConfigs.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeLanguageInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeNinjaFindMake.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeParseImplicitIncludeInfo.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeParseImplicitLinkInfo.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeParseLibraryArchitecture.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeSystem.cmake.in /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeSystemSpecificInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeSystemSpecificInitialize.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeTestCXXCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeTestCompilerCommon.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CheckCXXSourceCompiles.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CheckIncludeFileCXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CheckLibraryExists.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/ADSP-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/ARMCC-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/ARMClang-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/AdaptiveCpp-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/AppleClang-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Borland-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Clang-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Clang-DetermineCompilerInternal.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Cray-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/CrayClang-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/DPClang-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Diab-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Embarcadero-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Fujitsu-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GHS-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GNU-CXX-CXXImportStd.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GNU-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GNU-FindBinUtils.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/HP-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/IAR-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Intel-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/MSVC-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/NVHPC-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/NVIDIA-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/OrangeC-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/PGI-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/PathScale-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/PellesC-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Renesas-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/SCO-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/TI-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/TIClang-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Tasking-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/Watcom-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/XL-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/FindPackageHandleStandardArgs.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/FindPackageMessage.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/FindThreads.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/GNUInstallDirs.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CMakeDetermineLinkerId.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CMakeInspectCXXLinker.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CheckCommon.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CheckSourceCompiles.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/FeatureTesting.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Linker/GNU-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Linker/GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linker/GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linker/Linux-GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux-Determine-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux-GNU-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux-GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux-Initialize.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.5.2/CMakeCXXCompiler.cmake CMakeFiles/4.5.2/CMakeSystem.cmake: phony
+build /home/user/Minecraft/CMakeLists.txt /home/user/Minecraft/build/CMakeFiles/VerifyGlobs.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeCXXInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeCommonLanguageInclude.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeGenericSystem.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeInitializeConfigs.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeLanguageInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeSystemSpecificInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CMakeSystemSpecificInitialize.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CheckCXXSourceCompiles.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CheckIncludeFileCXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/CheckLibraryExists.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GNU-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/FindPackageHandleStandardArgs.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/FindPackageMessage.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/FindThreads.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/GNUInstallDirs.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CheckCommon.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Internal/CheckSourceCompiles.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Linker/GNU-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Linker/GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linker/GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linker/Linux-GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux-GNU-CXX.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux-GNU.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux-Initialize.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/Linux.cmake /usr/local/lib/python3.11/dist-packages/cmake/data/share/cmake-4.5/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.5.2/CMakeCXXCompiler.cmake CMakeFiles/4.5.2/CMakeSystem.cmake: phony
 
 
 #############################################
