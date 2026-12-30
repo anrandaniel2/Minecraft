@@ -251,4 +251,44 @@ bool zlib_decompress(const uint8_t* data, size_t size, std::vector<uint8_t>& out
     return adler32(out.data(), out.size()) == expected;
 }
 
+namespace {
+
+// Write one stored DEFLATE block into `out`.
+void write_stored_block(std::vector<uint8_t>& out, const uint8_t* data, size_t size,
+                        bool finalBlock) {
+    out.push_back((uint8_t)(finalBlock ? 0x01 : 0x00));
+    uint16_t len = (uint16_t)size;
+    out.push_back((uint8_t)(len & 0xFF));
+    out.push_back((uint8_t)(len >> 8));
+    out.push_back((uint8_t)(~len & 0xFF));
+    out.push_back((uint8_t)((~len >> 8) & 0xFF));
+    out.insert(out.end(), data, data + size);
+}
+
+} // namespace
+
+bool zlib_compress(const uint8_t* data, size_t size, std::vector<uint8_t>& out) {
+    // zlib header: CM=8 (deflate), CINFO=7 (32K window), FCHECK so that
+    // (CMF*256 + FLG) % 31 == 0 -> 0x78 0x01.
+    out.push_back(0x78);
+    out.push_back(0x01);
+    if (size == 0) {
+        write_stored_block(out, nullptr, 0, true);
+    } else {
+        size_t off = 0;
+        while (off < size) {
+            size_t chunk = size - off > 65535 ? 65535 : size - off;
+            write_stored_block(out, data + off, chunk, off + chunk >= size);
+            off += chunk;
+        }
+    }
+    // Adler-32 over the uncompressed data, big-endian.
+    uint32_t a = adler32(data, size);
+    out.push_back((uint8_t)((a >> 24) & 0xFF));
+    out.push_back((uint8_t)((a >> 16) & 0xFF));
+    out.push_back((uint8_t)((a >> 8) & 0xFF));
+    out.push_back((uint8_t)(a & 0xFF));
+    return true;
+}
+
 } // namespace obsidian::encoding

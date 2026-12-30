@@ -24,4 +24,9 @@ bool zlib_decompress(const uint8_t* data, size_t size, std::vector<uint8_t>& out
 // Compute Adler-32 (used for zlib stream verification).
 uint32_t adler32(const uint8_t* data, size_t size);
 
+// Compress a zlib stream (RFC 1950) using stored (uncompressed) DEFLATE
+// blocks: always-valid output, O(n) time. Used for protocol-level compression
+// where bandwidth optimization is secondary to correctness.
+bool zlib_compress(const uint8_t* data, size_t size, std::vector<uint8_t>& out);
+
 } // namespace obsidian::encoding
