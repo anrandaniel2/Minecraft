@@ -53,6 +53,7 @@ file(GLOB_RECURSE OBS_CORE_SOURCES
   "${CMAKE_CURRENT_SOURCE_DIR}/engine/*.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/world/*.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/gameplay/*.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/gameplay/mobile/*.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/networking/*.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/graphics/terrain/*.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/graphics/lighting/*.cpp"

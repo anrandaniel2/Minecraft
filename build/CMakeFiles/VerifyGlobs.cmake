@@ -61,8 +61,37 @@ set(OLD_GLOB
   "/home/user/Minecraft/gameplay/entities/entity.cpp"
   "/home/user/Minecraft/gameplay/interaction/block_interaction.cpp"
   "/home/user/Minecraft/gameplay/inventory/inventory.cpp"
+  "/home/user/Minecraft/gameplay/mobile/adaptive_view.cpp"
+  "/home/user/Minecraft/gameplay/mobile/lod.cpp"
   "/home/user/Minecraft/gameplay/physics/collision.cpp"
   "/home/user/Minecraft/gameplay/player/player.cpp"
+  )
+if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
+  message("-- GLOB mismatch!")
+  set(NEW_ONLY ${NEW_GLOB})
+  set(OLD_ONLY ${OLD_GLOB})
+  list(REMOVE_ITEM NEW_ONLY ${OLD_GLOB})
+  list(REMOVE_ITEM OLD_ONLY ${NEW_GLOB})
+  if(NEW_ONLY)
+    message("The following files were added:")
+    foreach(VAR_FILE IN LISTS NEW_ONLY)
+      message("  +${VAR_FILE}")
+    endforeach()
+  endif()
+  if(OLD_ONLY)
+    message("The following files were removed:")
+    foreach(VAR_FILE IN LISTS OLD_ONLY)
+      message("  -${VAR_FILE}")
+    endforeach()
+  endif()
+  file(TOUCH_NOCREATE "/home/user/Minecraft/build/CMakeFiles/cmake.verify_globs")
+endif()
+
+# OBS_CORE_SOURCES at CMakeLists.txt:51 (file)
+file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/user/Minecraft/gameplay/mobile/*.cpp")
+set(OLD_GLOB
+  "/home/user/Minecraft/gameplay/mobile/adaptive_view.cpp"
+  "/home/user/Minecraft/gameplay/mobile/lod.cpp"
   )
 if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   message("-- GLOB mismatch!")
@@ -191,7 +220,7 @@ if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   file(TOUCH_NOCREATE "/home/user/Minecraft/build/CMakeFiles/cmake.verify_globs")
 endif()
 
-# OBS_TEST_SOURCES at CMakeLists.txt:78 (file)
+# OBS_TEST_SOURCES at CMakeLists.txt:79 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/user/Minecraft/tests/*.cpp")
 set(OLD_GLOB
   "/home/user/Minecraft/tests/main.cpp"
@@ -204,6 +233,7 @@ set(OLD_GLOB
   "/home/user/Minecraft/tests/test_lighting.cpp"
   "/home/user/Minecraft/tests/test_math.cpp"
   "/home/user/Minecraft/tests/test_meshing.cpp"
+  "/home/user/Minecraft/tests/test_mobile.cpp"
   "/home/user/Minecraft/tests/test_raknet.cpp"
   "/home/user/Minecraft/tests/test_resources.cpp"
   "/home/user/Minecraft/tests/test_ui.cpp"
