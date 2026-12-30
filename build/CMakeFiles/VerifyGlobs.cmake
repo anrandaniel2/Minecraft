@@ -32,6 +32,7 @@ endif()
 # OBS_CORE_SOURCES at CMakeLists.txt:51 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/user/Minecraft/gameplay/*.cpp")
 set(OLD_GLOB
+  "/home/user/Minecraft/gameplay/entities/entity.cpp"
   "/home/user/Minecraft/gameplay/interaction/block_interaction.cpp"
   "/home/user/Minecraft/gameplay/inventory/inventory.cpp"
   "/home/user/Minecraft/gameplay/physics/collision.cpp"
@@ -112,6 +113,7 @@ endif()
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/user/Minecraft/networking/*.cpp")
 set(OLD_GLOB
   "/home/user/Minecraft/networking/bedrock/bedrock_session.cpp"
+  "/home/user/Minecraft/networking/bedrock/entity_sync.cpp"
   "/home/user/Minecraft/networking/raknet/raknet_client.cpp"
   "/home/user/Minecraft/networking/raknet/udp_transport.cpp"
   )
@@ -143,6 +145,7 @@ set(OLD_GLOB
   "/home/user/Minecraft/tests/test_bedrock_session.cpp"
   "/home/user/Minecraft/tests/test_chunk_decoder.cpp"
   "/home/user/Minecraft/tests/test_engine.cpp"
+  "/home/user/Minecraft/tests/test_entities.cpp"
   "/home/user/Minecraft/tests/test_gameplay.cpp"
   "/home/user/Minecraft/tests/test_inflate.cpp"
   "/home/user/Minecraft/tests/test_lighting.cpp"

@@ -1,5 +1,7 @@
 #include "engine/core/test/test.h"
+#include "gameplay/entities/entity.h"
 #include "networking/bedrock/bedrock_session.h"
+#include "networking/bedrock/entity_sync.h"
 #include "networking/raknet/raknet_client.h"
 #include "engine/core/encoding/inflate.h"
 
@@ -66,6 +68,15 @@ void LoopbackHub::route(std::vector<uint8_t> data, const Endpoint& to, const End
     }
 }
 
+// Pump both transports until the predicate holds (bounded).
+template <typename Fn>
+void pump_until(LoopbackTransport& clientT, LoopbackTransport& serverT, Fn pred) {
+    for (int i = 0; i < 5000 && !pred(); ++i) {
+        serverT.pump();
+        clientT.pump();
+    }
+}
+
 } // namespace
 
 OBS_TEST(bedrock_frame_codec_roundtrip) {
@@ -124,9 +135,59 @@ public:
         });
     }
 
+    // Encode and send one game packet to the client (server -> client).
+    void send_game_packet(uint32_t id, const std::vector<uint8_t>& payload) {
+        send_batch({{id, payload}});
+    }
+
+    std::vector<uint8_t> make_add_actor(int64_t uid, uint64_t rid, const std::string& type,
+                                        float x, float y, float z) {
+        ByteWriter p;
+        write_varint64(p, uid);
+        write_varuint64(p, rid);
+        p.string(type);
+        p.f32(x); p.f32(y); p.f32(z);
+        p.f32(0); p.f32(0); p.f32(0); // velocity
+        p.f32(0); p.f32(90); p.f32(90); p.f32(90); // pitch/yaw/head/body
+        return p.data();
+    }
+
+    std::vector<uint8_t> make_move_player(uint64_t rid, float x, float y, float z,
+                                          float yaw, bool onGround) {
+        ByteWriter p;
+        write_varuint64(p, rid);
+        p.f32(x); p.f32(y); p.f32(z);
+        p.f32(0); p.f32(yaw); p.f32(yaw); // pitch/yaw/headYaw
+        p.u8(0); // mode normal
+        p.u8(onGround ? 1 : 0);
+        write_varuint64(p, 0); // ridden id
+        p.u8(0); // no teleport data
+        write_varuint64(p, 123); // tick
+        return p.data();
+    }
+
+    std::vector<uint8_t> make_remove_actor(int64_t uid) {
+        ByteWriter p;
+        write_varint64(p, uid);
+        return p.data();
+    }
+
+    std::vector<uint8_t> make_set_actor_motion(uint64_t rid, float vx, float vy, float vz) {
+        ByteWriter p;
+        write_varuint64(p, rid);
+        p.f32(vx); p.f32(vy); p.f32(vz);
+        write_varuint64(p, 123);
+        return p.data();
+    }
+
     std::function<void(const std::vector<uint8_t>&)> onChatFromClient;
     bool loginSeen = false;
     bool spawnAckSeen = false;
+    bool entitySpawned = false;
+    bool entityDespawned = false;
+    std::string entityType;
+    uint64_t entityRuntimeId = 0;
+    int64_t entityUniqueId = 0;
     bool gotChat = false;
     std::string lastChat;
 
@@ -338,6 +399,25 @@ private:
                 send_batch({{IDPlayStatus, ps.data()}});
                 return;
             }
+            case IDAddActor: {
+                ByteReader br(body, bodySize);
+                AddActorInfo a;
+                if (parse_add_actor(body, bodySize, a)) {
+                    entitySpawned = true;
+                    entityType = a.entityType;
+                    entityRuntimeId = a.entityRuntimeId;
+                }
+                return;
+            }
+            case IDRemoveActor: {
+                ByteReader br(body, bodySize);
+                RemoveActorInfo rm;
+                if (parse_remove_actor(body, bodySize, rm)) {
+                    entityDespawned = true;
+                    entityUniqueId = rm.entityUniqueId;
+                }
+                return;
+            }
             case IDText: {
                 TextPayload text;
                 if (parse_text(body, bodySize, text)) {
@@ -461,4 +541,74 @@ OBS_TEST(bedrock_chat_roundtrip_after_login) {
     }
     OBS_CHECK(server.gotChat);
     OBS_CHECK_EQ(echoed, std::string("Hello from OBSIDIAN"));
+}
+
+OBS_TEST(bedrock_entity_sync_over_loopback) {
+    LoopbackHub hub;
+    LoopbackTransport clientT{hub, 48201};
+    LoopbackTransport serverT{hub, 48202};
+    hub.register_transport(&clientT);
+    hub.register_transport(&serverT);
+    RakClient rak(clientT, {7, 1400});
+    FakeBedrockServer server(serverT);
+    BedrockSession session(rak);
+    obsidian::gameplay::EntityStore store;
+    obsidian::net::bedrock::EntitySync sync(session, store);
+    sync.update(1000);
+
+    // Establish the RakNet connection first, then run the login flow.
+    rak.connect({kLoopIp, 48202});
+    for (int i = 0; i < 500 && rak.state() != RakClient::State::Connected; ++i) {
+        serverT.pump();
+        clientT.pump();
+    }
+    session.login({});
+    // Run the login flow to Playing state.
+    for (int i = 0; i < 2000 && session.state() != BedrockSession::State::Playing; ++i) {
+        serverT.pump();
+        clientT.pump();
+        session.tick(10 + i * 10);
+        if (session.state() == BedrockSession::State::SpawnPending) session.complete_spawn();
+    }
+    sync.update(5000);
+    OBS_CHECK_EQ((int)session.state(), (int)BedrockSession::State::Playing);
+    OBS_CHECK_EQ(store.count(), 0u);
+
+    // Server spawns a skeleton.
+    server.send_game_packet(IDAddActor,
+                            server.make_add_actor(5001, 9001, "minecraft:skeleton", 10, 20, 30));
+    pump_until(clientT, serverT, [&] { return store.count() == 1; });
+    const obsidian::gameplay::Entity* sk = store.get(9001);
+    OBS_REQUIRE(sk != nullptr);
+    OBS_CHECK_EQ(sk->type, std::string("minecraft:skeleton"));
+    OBS_CHECK_EQ(sk->uniqueId, 5001);
+    OBS_CHECK_EQ(sk->isPlayer, false);
+    OBS_CHECK_LT(std::abs(sk->position.x - 10.f), 0.001f);
+
+    // Server moves it.
+    sync.update(2000);
+    server.send_game_packet(IDMovePlayer,
+                            server.make_move_player(9001, 20, 20, 30, 180, true));
+    pump_until(clientT, serverT, [&] {
+        const obsidian::gameplay::Entity* e = store.get(9001);
+        return e && std::abs(e->position.x - 20.f) < 0.001f;
+    });
+    sync.update(3000);
+    const obsidian::gameplay::Entity* moved = store.get(9001);
+    OBS_REQUIRE(moved != nullptr);
+    OBS_CHECK_LT(std::abs(moved->position.x - 20.f), 0.001f);
+    OBS_CHECK_EQ(moved->yaw > 179.f, true);
+    OBS_CHECK_EQ(moved->onGround, true);
+
+    // Server applies velocity.
+    server.send_game_packet(IDSetActorMotion, server.make_set_actor_motion(9001, 1.0f, 0.0f, 0.0f));
+    pump_until(clientT, serverT, [&] {
+        const obsidian::gameplay::Entity* e = store.get(9001);
+        return e && std::abs(e->velocity.x - 1.0f) < 0.001f;
+    });
+
+    // Server despawns it.
+    server.send_game_packet(IDRemoveActor, server.make_remove_actor(5001));
+    pump_until(clientT, serverT, [&] { return store.count() == 0; });
+    OBS_CHECK_EQ(store.count(), 0u);
 }

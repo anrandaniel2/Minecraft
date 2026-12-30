@@ -255,4 +255,138 @@ inline bool parse_text(const uint8_t* data, size_t size, TextPayload& out) {
     return true;
 }
 
+// --- Entity packets (prefix parsers; trailing metadata/links stay opaque) ----
+
+struct AddActorInfo {
+    int64_t entityUniqueId = 0;
+    uint64_t entityRuntimeId = 0;
+    std::string entityType;
+    float x = 0, y = 0, z = 0;
+    float velX = 0, velY = 0, velZ = 0;
+    float pitch = 0, yaw = 0, headYaw = 0, bodyYaw = 0;
+};
+inline bool parse_add_actor(const uint8_t* data, size_t size, AddActorInfo& out) {
+    try {
+        ByteReader r(data, size);
+        out.entityUniqueId = read_varint64(r);
+        out.entityRuntimeId = read_varuint64(r);
+        out.entityType = r.string();
+        out.x = r.f32(); out.y = r.f32(); out.z = r.f32();
+        out.velX = r.f32(); out.velY = r.f32(); out.velZ = r.f32();
+        out.pitch = r.f32(); out.yaw = r.f32();
+        out.headYaw = r.f32(); out.bodyYaw = r.f32();
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+
+struct AddPlayerInfo {
+    std::string username;
+    int64_t entityUniqueId = 0;
+    uint64_t entityRuntimeId = 0;
+    float x = 0, y = 0, z = 0;
+    float velX = 0, velY = 0, velZ = 0;
+    float pitch = 0, yaw = 0, headYaw = 0, bodyYaw = 0;
+};
+inline bool parse_add_player(const uint8_t* data, size_t size, AddPlayerInfo& out) {
+    try {
+        ByteReader r(data, size);
+        r.skip(16); // client UUID (binary)
+        out.username = r.string();
+        out.entityUniqueId = read_varint64(r);
+        out.entityRuntimeId = read_varuint64(r);
+        r.string(); // platform chat id
+        out.x = r.f32(); out.y = r.f32(); out.z = r.f32();
+        out.velX = r.f32(); out.velY = r.f32(); out.velZ = r.f32();
+        out.pitch = r.f32(); out.yaw = r.f32();
+        out.headYaw = r.f32(); out.bodyYaw = r.f32();
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+
+struct MovePlayerInfo {
+    uint64_t entityRuntimeId = 0;
+    float x = 0, y = 0, z = 0;
+    float pitch = 0, yaw = 0, headYaw = 0;
+    uint8_t mode = 0; // 0 normal, 1 reset, 2 teleport, 3 rotation
+    bool onGround = false;
+    uint64_t tick = 0;
+};
+inline bool parse_move_player(const uint8_t* data, size_t size, MovePlayerInfo& out) {
+    try {
+        ByteReader r(data, size);
+        out.entityRuntimeId = read_varuint64(r);
+        out.x = r.f32(); out.y = r.f32(); out.z = r.f32();
+        out.pitch = r.f32(); out.yaw = r.f32(); out.headYaw = r.f32();
+        out.mode = r.u8();
+        out.onGround = r.u8() != 0;
+        read_varuint64(r); // ridden entity runtime id (unused client-side here)
+        if (r.has(1)) {
+            uint8_t hasTeleport = r.u8();
+            if (hasTeleport) r.skip(5); // teleport cause + source type (u32+u8)
+        }
+        out.tick = read_varuint64(r);
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+
+struct MoveActorAbsoluteInfo {
+    uint64_t entityRuntimeId = 0;
+    uint8_t flags = 0; // bit0 onGround, bit1 teleport
+    float x = 0, y = 0, z = 0;
+    float pitch = 0, yaw = 0, roll = 0;
+};
+// ByteFloat: server writes (int8)(v * 256 / 360); decode accordingly.
+inline float byte_float(int8_t v) { return (float)v * 360.0f / 256.0f; }
+inline bool parse_move_actor_absolute(const uint8_t* data, size_t size,
+                                      MoveActorAbsoluteInfo& out) {
+    try {
+        ByteReader r(data, size);
+        out.entityRuntimeId = read_varuint64(r);
+        out.flags = r.u8();
+        out.x = r.f32(); out.y = r.f32(); out.z = r.f32();
+        out.pitch = byte_float((int8_t)r.u8());
+        out.yaw = byte_float((int8_t)r.u8());
+        out.roll = byte_float((int8_t)r.u8());
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+
+struct SetActorMotionInfo {
+    uint64_t entityRuntimeId = 0;
+    float velX = 0, velY = 0, velZ = 0;
+    uint64_t tick = 0;
+};
+inline bool parse_set_actor_motion(const uint8_t* data, size_t size, SetActorMotionInfo& out) {
+    try {
+        ByteReader r(data, size);
+        out.entityRuntimeId = read_varuint64(r);
+        out.velX = r.f32(); out.velY = r.f32(); out.velZ = r.f32();
+        out.tick = read_varuint64(r);
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+
+struct RemoveActorInfo {
+    int64_t entityUniqueId = 0;
+};
+inline bool parse_remove_actor(const uint8_t* data, size_t size, RemoveActorInfo& out) {
+    try {
+        ByteReader r(data, size);
+        out.entityUniqueId = read_varint64(r);
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+
 } // namespace obsidian::net::bedrock
