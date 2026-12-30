@@ -1,0 +1,6 @@
+/home/user/Minecraft/build/CMakeFiles/obsidian_core.dir
+/home/user/Minecraft/build/CMakeFiles/obsidian_tests.dir
+/home/user/Minecraft/build/CMakeFiles/docs.dir
+/home/user/Minecraft/build/CMakeFiles/test.dir
+/home/user/Minecraft/build/CMakeFiles/edit_cache.dir
+/home/user/Minecraft/build/CMakeFiles/rebuild_cache.dir
