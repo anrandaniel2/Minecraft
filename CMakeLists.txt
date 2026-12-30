@@ -56,6 +56,8 @@ file(GLOB_RECURSE OBS_CORE_SOURCES
   "${CMAKE_CURRENT_SOURCE_DIR}/networking/*.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/graphics/terrain/*.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/graphics/lighting/*.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/resources/*.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/audio/*.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/ui/json/*.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/ui/jsonui/*.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/ui/runtime/*.cpp"
