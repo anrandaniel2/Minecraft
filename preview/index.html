@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Obsidian — world preview</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #10131a; color: #d7dde8;
+               font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  #view { position: absolute; inset: 0; display: block; cursor: grab; }
+  #view:active { cursor: grabbing; }
+  #panel { position: absolute; top: 12px; left: 12px; background: rgba(23,28,39,.88);
+           border: 1px solid #2c3547; border-radius: 10px; padding: 12px 14px; max-width: 340px; }
+  #panel h1 { font-size: 16px; margin: 0 0 2px; letter-spacing: .2px; }
+  #panel .sub { color: #8fa0b8; font-size: 12px; margin-bottom: 8px; }
+  #stats { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: #aebbd2;
+           white-space: pre-line; }
+  #panel label { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 12px; color: #aebbd2; }
+  #err { position: absolute; top: 12px; right: 12px; background: #3d1f24; border: 1px solid #7a3542;
+         color: #f2c4cc; border-radius: 10px; padding: 10px 14px; font-size: 13px; max-width: 360px; display: none; }
+  #hint { position: absolute; bottom: 10px; left: 12px; color: #7286a0; font-size: 12px; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="panel">
+  <h1>Obsidian world preview</h1>
+  <div class="sub">Headless demo mesh snapshot (software-rendered)</div>
+  <div id="stats">loading snapshot.json…</div>
+  <label><input type="checkbox" id="autorotate" /> auto-rotate</label>
+  <label><input type="checkbox" id="wireframe" /> wireframe</label>
+</div>
+<div id="err"></div>
+<div id="hint">drag: orbit · wheel: zoom · right-drag: pan</div>
+<script>
+(function () {
+  "use strict";
+  var canvas = document.getElementById("view");
+  var ctx = canvas.getContext("2d");
+  var statsEl = document.getElementById("stats");
+  var errEl = document.getElementById("err");
+  var tris = [];          // {p:[9 numbers], rgb:[r,g,b], light:0..1, cx,cy,cz}
+  var player = null, seed = "";
+  var center = [0, 0, 0], radius = 32;
+  var yaw = -2.35, pitch = 0.62, dist = 90, panX = 0, panY = 0;
+  var dragging = false, panning = false, lastX = 0, lastY = 0, autorotate = false;
+  var raf = null;
+
+  function fail(msg) {
+    errEl.style.display = "block";
+    errEl.textContent = msg;
+    statsEl.textContent = "no snapshot loaded";
+  }
+
+  function hexRgb(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function load() {
+    fetch("snapshot.json").then(function (r) {
+      if (!r.ok) throw new Error("snapshot.json not found (" + r.status + ")");
+      return r.json();
+    }).then(function (data) {
+      seed = String(data.seed);
+      player = data.player || null;
+      var raw = data.triangles || [];
+      tris = new Array(raw.length);
+      var min = [1e9, 1e9, 1e9], max = [-1e9, -1e9, -1e9];
+      for (var i = 0; i < raw.length; i++) {
+        var t = raw[i], p = new Array(9), cx = 0, cy = 0, cz = 0;
+        for (var k = 0; k < 3; k++) {
+          p[k * 3] = t[k][0]; p[k * 3 + 1] = t[k][1]; p[k * 3 + 2] = t[k][2];
+          cx += p[k * 3]; cy += p[k * 3 + 1]; cz += p[k * 3 + 2];
+          for (var a = 0; a < 3; a++) {
+            if (p[k * 3 + a] < min[a]) min[a] = p[k * 3 + a];
+            if (p[k * 3 + a] > max[a]) max[a] = p[k * 3 + a];
+          }
+        }
+        tris[i] = { p: p, rgb: hexRgb(t[3]), light: Math.min(1, (t[4] || 255) / 255),
+                    cx: cx / 3, cy: cy / 3, cz: cz / 3 };
+      }
+      for (var a2 = 0; a2 < 3; a2++) center[a2] = (min[a2] + max[a2]) / 2;
+      radius = Math.max(8, 0.5 * Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2]));
+      dist = radius * 2.4;
+      var pl = player ? "\nplayer @ (" + player.x.toFixed(1) + ", " + player.y.toFixed(1) + ", " +
+                        player.z.toFixed(1) + ")" : "";
+      statsEl.textContent = "seed " + seed + "\ntriangles " + tris.length + pl;
+      render();
+    }).catch(function (e) {
+      fail("Could not load snapshot.json — " + e.message +
+           ". Generate one with: ./build/obsidian --demo --export preview/snapshot.json");
+    });
+  }
+
+  function basis() {
+    var cp = Math.cos(pitch), sp = Math.sin(pitch), cy = Math.cos(yaw), sy = Math.sin(yaw);
+    // camera forward (from target toward camera is -fwd)
+    var fwd = [-sy * cp, -sp, -cy * cp];
+    var eye = [center[0] - fwd[0] * dist * 2 + panX, center[1] - fwd[1] * dist * 2,
+               center[2] - fwd[2] * dist * 2 + panY];
+    // right = normalize(cross(fwd, up(0,1,0))) with guards
+    var rx = fwd[2] * 0 - 0, rz = 0;
+    var ux = [0, 1, 0];
+    var rxv = [fwd[1] * ux[2] - fwd[2] * ux[1], fwd[2] * ux[0] - fwd[0] * ux[2],
+               fwd[0] * ux[1] - fwd[1] * ux[0]];
+    var rl = Math.hypot(rxv[0], rxv[1], rxv[2]) || 1;
+    var right = [rxv[0] / rl, rxv[1] / rl, rxv[2] / rl];
+    var up = [right[1] * fwd[2] - right[2] * fwd[1], right[2] * fwd[0] - right[0] * fwd[2],
+              right[0] * fwd[1] - right[1] * fwd[0]];
+    return { eye: eye, fwd: fwd, right: right, up: up };
+  }
+
+  function render() {
+    if (!tris.length) return;
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    var B = basis(); basisCache = B;
+    var f = (h * 0.5) / Math.tan(0.48); // ~55° fov
+    var sun = [-0.45, 0.8, 0.35];
+    var wire = document.getElementById("wireframe").checked;
+    // rotate points into camera space, painter-sort far→near
+    var items = new Array(tris.length);
+    for (var i = 0; i < tris.length; i++) {
+      var t = tris[i];
+      var pts = [];
+      var depth = 0, behind = false;
+      for (var k = 0; k < 3; k++) {
+        var vx = t.p[k * 3] - B.eye[0], vy = t.p[k * 3 + 1] - B.eye[1], vz = t.p[k * 3 + 2] - B.eye[2];
+        var cxv = vx * B.right[0] + vy * B.right[1] + vz * B.right[2];
+        var cyv = vx * B.up[0] + vy * B.up[1] + vz * B.up[2];
+        var czv = vx * B.fwd[0] + vy * B.fwd[1] + vz * B.fwd[2];
+        if (czv <= 0.1) behind = true;
+        depth += czv;
+        pts.push([cxv * f / czv + w / 2, -cyv * f / czv + h / 2]);
+      }
+      if (behind) { items[i] = null; continue; }
+      // face normal shading accent
+      var ux2 = t.p[3] - t.p[0], uy2 = t.p[4] - t.p[1], uz2 = t.p[5] - t.p[2];
+      var vx2 = t.p[6] - t.p[0], vy2 = t.p[7] - t.p[1], vz2 = t.p[8] - t.p[2];
+      var nx = uy2 * vz2 - uz2 * vy2, ny = uz2 * vx2 - ux2 * vz2, nz = ux2 * vy2 - uy2 * vx2;
+      var nl = Math.hypot(nx, ny, nz) || 1;
+      var shade = 0.82 + 0.18 * Math.max(0, (nx * sun[0] + ny * sun[1] + nz * sun[2]) / nl);
+      var lv = t.light * shade;
+      var r = Math.min(255, t.rgb[0] * lv + 6), g = Math.min(255, t.rgb[1] * lv + 7),
+          bch = Math.min(255, t.rgb[2] * lv + 10);
+      items[i] = { pts: pts, depth: depth, fill: "rgb(" + (r | 0) + "," + (g | 0) + "," + (bch | 0) + ")" };
+    }
+    var list = items.filter(function (x) { return x; }).sort(function (a, b) { return b.depth - a.depth; });
+    ctx.fillStyle = "#87b5dd";
+    var grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, "#7fb0e0"); grad.addColorStop(0.55, "#a8c8e8"); grad.addColorStop(1, "#cfe0ee");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+    for (var j = 0; j < list.length; j++) {
+      var it = list[j];
+      ctx.beginPath();
+      ctx.moveTo(it.pts[0][0], it.pts[0][1]);
+      ctx.lineTo(it.pts[1][0], it.pts[1][1]);
+      ctx.lineTo(it.pts[2][0], it.pts[2][1]);
+      ctx.closePath();
+      if (wire) { ctx.strokeStyle = it.fill; ctx.stroke(); }
+      else { ctx.fillStyle = it.fill; ctx.fill(); }
+    }
+    // player marker
+    if (player) {
+      var vx = player.x - B.eye[0], vy = player.y + 1.62 - B.eye[1], vz = player.z - B.eye[2];
+      var czv = vx * B.fwd[0] + vy * B.fwd[1] + vz * B.fwd[2];
+      if (czv > 0.1) {
+        var cxv = vx * B.right[0] + vy * B.right[1] + vz * B.right[2];
+        var cyv = vx * B.up[0] + vy * B.up[1] + vz * B.up[2];
+        var px = cxv * f / czv + w / 2, py = -cyv * f / czv + h / 2;
+        ctx.strokeStyle = "#ff5252"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(px - 9, py); ctx.lineTo(px + 9, py);
+        ctx.moveTo(px, py - 9); ctx.lineTo(px, py + 9); ctx.stroke();
+        ctx.fillStyle = "#ff5252"; ctx.font = "12px system-ui";
+        ctx.fillText("player", px + 12, py - 8);
+      }
+    }
+  }
+
+  function schedule() {
+    if (raf) return;
+    raf = requestAnimationFrame(function () { raf = null; render(); });
+  }
+  function tickRotate() {
+    if (autorotate) { yaw += 0.004; render(); raf = requestAnimationFrame(tickRotate); }
+    else raf = null;
+  }
+
+  canvas.addEventListener("pointerdown", function (e) {
+    dragging = true; panning = (e.button === 2);
+    lastX = e.clientX; lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    if (panning) { panX -= dx * 0.05; panY += dy * 0.05; }
+    else { yaw -= dx * 0.005; pitch = Math.max(-1.45, Math.min(1.45, pitch - dy * 0.005)); }
+    schedule();
+  });
+  canvas.addEventListener("pointerup", function () { dragging = false; });
+  canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  canvas.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    dist = Math.max(4, Math.min(radius * 12, dist * (e.deltaY > 0 ? 1.12 : 0.89)));
+    schedule();
+  }, { passive: false });
+  document.getElementById("autorotate").addEventListener("change", function (e) {
+    autorotate = e.target.checked;
+    if (autorotate && !raf) tickRotate();
+  });
+  document.getElementById("wireframe").addEventListener("change", schedule);
+  window.addEventListener("resize", schedule);
+
+  load();
+})();
+</script>
+</body>
+</html>
