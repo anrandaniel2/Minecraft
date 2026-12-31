@@ -1,3 +1,5 @@
 
 # build artifacts / fetched toolchains
 .cache/
+obsidian-release.apk
+obsidian-release.apk.idsig

@@ -5,9 +5,9 @@
 #   - khadas/android_common_common14-5.15_prebuilts_ndk-r23 (committed repo files).
 #     CMake's android.toolchain.cmake cross-compiles libobsidian.so against the
 #     real bionic sysroot (liblog/libandroid/libc/libm/libdl). No stubs.
-#   - aapt2 (npm aaptjs3) compiles the manifest/resources.
+#   - aapt2 (npm aaptjs3) compiles the manifest/resources/icon.
 #   - android.jar (Sable/android-platforms) provides framework resources.
-#   - openssl signs the APK with v1 (JAR) signing.
+#   - Google apksigner (build-tools 33.0.2, vendored jar) signs v1+v2+v3.
 #
 # Output: ../obsidian-release.apk
 set -euo pipefail
@@ -96,22 +96,26 @@ build_native() {
   echo ">> libobsidian.so: $("$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf" -d "$CACHE/android/libobsidian.so" | grep -o 'lib[a-z_]*\.so' | sort -u | tr '\n' ' ')"
 }
 
-# 3. Compile manifest + link base APK with aapt2.
+# 3. Compile resources (launcher icon) and link the base APK with aapt2.
 link_apk() {
-  echo ">> aapt2 link (target-sdk 29, v1-installable)..."
+  echo ">> aapt2 compile (launcher icon)..."
+  mkdir -p "$CACHE/android"
+  "$AAPT2" compile --dir "$AB/res" -o "$CACHE/android/res.zip"
+  echo ">> aapt2 link (target-sdk 29)..."
   "$AAPT2" link \
     -o "$CACHE/android/obsidian-unsigned.apk" \
     --manifest "$AB/AndroidManifest.xml" \
     -I "$ANDROID_JAR" \
+    "$CACHE/android/res.zip" \
     --min-sdk-version 24 \
     --target-sdk-version 29 \
     --version-code 1 \
     --version-name 1.0
 }
 
-# 4. Package + v1-sign.
+# 4. Package + sign (v1+v2+v3) with the real apksigner.
 sign_apk() {
-  echo ">> packaging + v1 signing..."
+  echo ">> packaging + apksigner signing (v1+v2+v3)..."
   python3 "$AB/make_apk.py"
 }
 

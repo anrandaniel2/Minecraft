@@ -20,8 +20,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            cmake openssl python3 curl ca-certificates
+            cmake openssl python3 curl ca-certificates \
+            openjdk-17-jre-headless
           cmake --version
+          java -version
 
       - name: Download NDK r23 from GitHub
         env:
@@ -93,35 +95,45 @@ jobs:
           path: .cache/build-*.log
           if-no-files-found: ignore
 
-      - name: Link + sign APK
+      - name: Link + sign APK (aapt2 + apksigner v1+v2+v3)
         run: |
           set -euxo pipefail
           TOOLS=".cache/tools"
-          "$TOOLS/package/bin/x64/linux/aapt2" link \
+          AAPT2="$TOOLS/package/bin/x64/linux/aapt2"
+          mkdir -p .cache/android
+          # Compile launcher icon resources, then link the base APK.
+          "$AAPT2" compile --dir android-build/res -o .cache/android/res.zip
+          "$AAPT2" link \
             -o ".cache/android/obsidian-unsigned.apk" \
             --manifest android-build/AndroidManifest.xml \
             -I "$TOOLS/android.jar" \
+            ".cache/android/res.zip" \
             --min-sdk-version 24 \
             --target-sdk-version 29 \
             --version-code 1 \
             --version-name 1.0
+          # Package + sign (v1+v2+v3) with the vendored apksigner jar.
           python3 android-build/make_apk.py
 
       - name: Verify APK
         run: |
+          set -euxo pipefail
           python3 - <<'PY'
-          import zipfile, sys
+          import zipfile
           apk = "obsidian-release.apk"
           z = zipfile.ZipFile(apk)
           names = z.namelist()
           assert "lib/arm64-v8a/libobsidian.so" in names, "missing arm64-v8a .so"
-          for f in ("META-INF/MANIFEST.MF", "META-INF/CERT.SF", "META-INF/CERT.RSA"):
-              assert f in names, f"missing {f}"
+          # launcher icon present at multiple densities
+          icons = [n for n in names if "ic_launcher" in n]
+          assert icons, "missing launcher icon"
           so = z.read("lib/arm64-v8a/libobsidian.so")
           em = int.from_bytes(so[18:20], "little")
           assert em == 0xB7, f"not arm64 (e_machine={hex(em)})"
-          print(f"APK verified: {len(so)}-byte arm64 .so, v1 signature present")
+          print(f"APK verified: {len(so)}-byte arm64 .so, {len(icons)} icon densities")
           PY
+          # Verify signatures with the real apksigner (v2/v3 required for install).
+          java -jar android-build/tools/apksigner.jar verify --verbose obsidian-release.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4

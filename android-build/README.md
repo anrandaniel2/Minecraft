@@ -26,16 +26,23 @@ real bionic shared libraries and resolves all Android API symbols
 `AChoreographer_*`) at runtime from the device's bionic.
 
 Packaging uses:
-- **aapt2** (npm `aaptjs3`) to compile/link the manifest into a base APK.
+- **aapt2** (npm `aaptjs3`) to compile/link the manifest + launcher icon
+  into a base APK.
 - **android.jar** (`Sable/android-platforms`, android-34) for framework resources.
-- **openssl** for v1 (JAR) signing with a self-signed certificate.
+- **Google apksigner** (build-tools 33.0.2, vendored at `tools/apksigner.jar`)
+  for **v1+v2+v3** signing. v2/v3 are required: Android 9+ (API 28+) rejects
+  v1-only APKs that target API 28+, so a v1-only signature fails to install.
+  apksigner is a Java tool; a JRE is located via `$JAVA_BIN`, `jdk4py`, or
+  `PATH` (`openjdk-17-jre-headless` on CI).
 
 ## Files
 
-- `build.sh` — runs the full pipeline end to end (fetch tools → CMake build → aapt2 link → v1 sign).
+- `build.sh` — runs the full pipeline end to end (fetch tools → CMake build → aapt2 compile+link → apksigner sign).
 - `build_native.py` — *legacy* zig-cc build (kept for reference; not used by `build.sh`).
-- `make_apk.py` — assembles the APK and applies **v1 (JAR) signing**.
-- `AndroidManifest.xml` — app manifest (NativeActivity via `android.app.lib_name`).
+- `make_apk.py` — assembles the APK and signs it with **apksigner (v1+v2+v3)**.
+- `AndroidManifest.xml` — app manifest (NativeActivity via `android.app.lib_name`, `@mipmap/ic_launcher` icon).
+- `res/mipmap-*/ic_launcher.png` — launcher icon at all density buckets.
+- `tools/apksigner.jar` — vendored Google apksigner (build-tools 33.0.2).
 - `obsidian.key.pem` / `obsidian.cert.pem` — self-signed signing key/cert.
 
 ## Build
@@ -51,8 +58,10 @@ Output: `obsidian-release.apk` at the repo root.
 `obsidian-release.apk` (~7.5 MB) contains:
 
 - `AndroidManifest.xml` (binary), `resources.arsc`
+- `res/mipmap-*/ic_launcher.png` — launcher icon (mdpi → xxxhdpi)
 - `lib/arm64-v8a/libobsidian.so` — the native client (arm64-v8a, built with real NDK clang 12 against real bionic)
-- `META-INF/` — v1 signature (MANIFEST.MF, CERT.SF, CERT.RSA)
+- `META-INF/` — v1 signature (MANIFEST.MF, OBSIDIAN.SF, OBSIDIAN.RSA) plus the
+  v2/v3 APK Signing Block
 
-`targetSdkVersion` is 29 so the v1-signed APK installs on all Android
-versions (Android 11+ requires v2+ only for apps targeting API 30+).
+The APK is signed with v1+v2+v3 and verified with `apksigner verify`, so it
+installs on all Android versions from API 24 up.
