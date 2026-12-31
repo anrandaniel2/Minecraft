@@ -107,6 +107,7 @@ jobs:
             -o ".cache/android/obsidian-unsigned.apk" \
             --manifest android-build/AndroidManifest.xml \
             -I "$TOOLS/android.jar" \
+            -A assets \
             ".cache/android/res.zip" \
             --min-sdk-version 24 \
             --target-sdk-version 29 \
@@ -127,10 +128,13 @@ jobs:
           # launcher icon present at multiple densities
           icons = [n for n in names if "ic_launcher" in n]
           assert icons, "missing launcher icon"
+          # runtime assets (fonts + shaders) packaged
+          assets = [n for n in names if n.startswith("assets/")]
+          assert assets, "missing assets/ (fonts, shaders)"
           so = z.read("lib/arm64-v8a/libobsidian.so")
           em = int.from_bytes(so[18:20], "little")
           assert em == 0xB7, f"not arm64 (e_machine={hex(em)})"
-          print(f"APK verified: {len(so)}-byte arm64 .so, {len(icons)} icon densities")
+          print(f"APK verified: {len(so)}-byte arm64 .so, {len(icons)} icon densities, {len(assets)} assets")
           PY
           # Verify signatures with the real apksigner (v2/v3 required for install).
           java -jar android-build/tools/apksigner.jar verify --verbose obsidian-release.apk

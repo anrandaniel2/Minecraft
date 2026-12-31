@@ -2,6 +2,7 @@
 #include "core/Log.h"
 #include "game/GameClient.h"
 #include "render/VulkanDevice.h"
+#include "ui/Resources.h"
 
 #include <android/native_activity.h>
 #include <android/choreographer.h>
@@ -71,6 +72,7 @@ extern "C" JNIEXPORT void ANativeActivity_onCreate(ANativeActivity* activity, vo
                                                    size_t savedStateSize) {
     LOGI("Obsidian onCreate");
     g_state.assets = activity->assetManager;
+    obsidian::ui::Resources::setAssetManager(g_state.assets);
     g_state.running = true;
 
     // Parse intent extras if present (host/port/user).

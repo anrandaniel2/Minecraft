@@ -1,0 +1,11 @@
+{
+  "username": "Obsidian",
+  "renderDistance": 12,
+  "fov": 70.0,
+  "sensitivity": 0.5,
+  "guiScale": 1.0,
+  "vsync": true,
+  "touchControls": false,
+  "showDebug": false,
+  "servers": []
+}

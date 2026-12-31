@@ -9,8 +9,45 @@
 #include <cstring>
 #include <fstream>
 
+#if defined(__ANDROID__)
+#include <android/asset_manager.h>
+#endif
+
 namespace obsidian::ui {
+
+#if defined(__ANDROID__)
+AAssetManager* Resources::assetManager_ = nullptr;
+void Resources::setAssetManager(AAssetManager* mgr) { assetManager_ = mgr; }
+#endif
+
 namespace {
+
+// Read a file either from the APK asset manager (Android) or the filesystem
+// (desktop). Returns true on success; on Android, assets/ is only accessible
+// through AAssetManager because it lives inside the APK zip.
+bool readFile(const std::string& path, std::vector<uint8_t>& out) {
+#if defined(__ANDROID__)
+    if (Resources::assetManager()) {
+        // AAssetManager expects a path relative to the assets/ root.
+        std::string rel = path;
+        const std::string prefix = "assets/";
+        if (rel.rfind(prefix, 0) == 0) rel = rel.substr(prefix.size());
+        AAsset* asset = AAssetManager_open(Resources::assetManager(), rel.c_str(), AASSET_MODE_BUFFER);
+        if (asset) {
+            const off_t len = AAsset_getLength(asset);
+            out.resize(size_t(len));
+            ssize_t n = AAsset_read(asset, out.data(), size_t(len));
+            AAsset_close(asset);
+            return n == len && !out.empty();
+        }
+        return false;
+    }
+#endif
+    std::ifstream f(path, std::ios::binary);
+    if (!f) return false;
+    out.assign(std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>());
+    return !out.empty();
+}
 
 constexpr uint32_t kAtlasW = 512, kAtlasH = 512;
 constexpr int kFontPx = 32;
@@ -38,9 +75,7 @@ bool Resources::loadFont(const std::vector<uint8_t>& ttf) {
 }
 
 bool Resources::loadDefaultFont(const std::string& path) {
-    std::ifstream f(path, std::ios::binary);
-    if (!f) { Log::warn("Font not found: " + path); return false; }
-    fontData_.assign(std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>());
+    if (!readFile(path, fontData_)) { Log::warn("Font not found: " + path); return false; }
     return !fontData_.empty();
 }
 
@@ -205,11 +240,11 @@ Resources::Rect Resources::widget(int id) const {
 }
 
 bool Resources::loadConfig(const std::string& path) {
-    std::ifstream f(path);
-    if (!f) return false;
+    std::vector<uint8_t> bytes;
+    if (!readFile(path, bytes)) return false;
     try {
         nlohmann::json j;
-        f >> j;
+        j = nlohmann::json::parse(bytes.begin(), bytes.end());
         if (j.contains("username")) settings_.username = j["username"];
         if (j.contains("renderDistance")) settings_.renderDistance = j["renderDistance"];
         if (j.contains("fov")) settings_.fov = j["fov"];

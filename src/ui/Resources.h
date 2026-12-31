@@ -3,6 +3,10 @@
 #include <string>
 #include <vector>
 
+#if defined(__ANDROID__)
+#include <android/asset_manager.h>
+#endif
+
 namespace obsidian::ui {
 
 struct UiVertex {
@@ -68,7 +72,17 @@ public:
     bool loadConfig(const std::string& path);
     bool saveConfig(const std::string& path) const;
 
+#if defined(__ANDROID__)
+    // Set the APK asset manager so assets/ can be read from inside the APK
+    // (std::ifstream cannot read assets stored in the APK zip on Android).
+    static void setAssetManager(AAssetManager* mgr);
+    static AAssetManager* assetManager() { return assetManager_; }
+#endif
+
 private:
+#if defined(__ANDROID__)
+    static AAssetManager* assetManager_;
+#endif
     std::vector<uint8_t> fontData_;
     std::vector<uint8_t> atlas_;
     Glyph glyphs_[128]{};

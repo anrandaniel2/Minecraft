@@ -106,6 +106,7 @@ link_apk() {
     -o "$CACHE/android/obsidian-unsigned.apk" \
     --manifest "$AB/AndroidManifest.xml" \
     -I "$ANDROID_JAR" \
+    -A "$ROOT/assets" \
     "$CACHE/android/res.zip" \
     --min-sdk-version 24 \
     --target-sdk-version 29 \

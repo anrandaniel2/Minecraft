@@ -17,11 +17,21 @@
         android:supportsRtl="true"
         android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
 
-        <meta-data
-            android:name="android.app.lib_name"
-            android:value="obsidian" />
-        <meta-data
-            android:name="android.app.func_name"
-            android:value="ANativeActivity_onCreate" />
+        <activity
+            android:name="android.app.NativeActivity"
+            android:label="Obsidian"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="obsidian" />
+            <meta-data
+                android:name="android.app.func_name"
+                android:value="ANativeActivity_onCreate" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>
