@@ -10,7 +10,7 @@
         android:hasCode="false"
         android:allowBackup="true"
         android:extractNativeLibs="true"
-        android:theme="@android:style/Theme.Material.NoTitleBar.Fullscreen">
+        android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
         <activity
             android:name="android.app.NativeActivity"
             android:exported="true"
