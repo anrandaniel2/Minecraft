@@ -13,7 +13,7 @@ enum class Key : std::uint16_t {
     Escape, Enter, Space, Tab, Backspace, LeftShift, RightShift, LeftControl, RightControl,
     LeftAlt, LeftBracket, RightBracket, Semicolon, Apostrophe, Comma, Period, Slash, Backslash,
     Minus, Equals, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12,
-    Up, Down, Left, Right, Delete, Home, End, PageUp, PageDown
+    Up, Down, Left, Right, Delete, Home, End, PageUp, PageDown, RightAlt
 };
 
 enum class InputEventType { KeyDown, KeyUp, MouseMove, MouseButton, MouseWheel, TouchDown, TouchMove, TouchUp, Text, Resize, Focus };

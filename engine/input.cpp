@@ -147,6 +147,7 @@ Key key_from_name(const std::string& name) {
     if (name == "LeftControl" || name == "Control") return Key::LeftControl;
     if (name == "RightControl") return Key::RightControl;
     if (name == "LeftAlt" || name == "Alt") return Key::LeftAlt;
+    if (name == "RightAlt") return Key::RightAlt;
     if (name == "Up") return Key::Up;
     if (name == "Down") return Key::Down;
     if (name == "Left") return Key::Left;
@@ -172,6 +173,7 @@ std::string key_name(Key key) {
     case Key::LeftControl: return "Left Control";
     case Key::RightControl: return "Right Control";
     case Key::LeftAlt: return "Left Alt";
+    case Key::RightAlt: return "Right Alt";
     case Key::Up: return "Up";
     case Key::Down: return "Down";
     case Key::Left: return "Left";
