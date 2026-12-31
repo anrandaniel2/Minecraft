@@ -216,7 +216,7 @@ void Application::update_gameplay(float delta_seconds) {
         player_.look(input_.mouse_dx(), input_.mouse_dy(), settings_.mouse_sensitivity, settings_.invert_y);
     }
     for (const auto& point : input_.touches()) {
-        if (!point.active) continue;
+        if (!point.active || ui_.touch_over_ui(input_, point.id)) continue;
         player_.look(input_.touch_dx(point.id), input_.touch_dy(point.id), settings_.touch_sensitivity, settings_.invert_y);
     }
     player_.update(delta_seconds, movement, world_);

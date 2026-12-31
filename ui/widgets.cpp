@@ -18,7 +18,10 @@ bool UiCanvas::hovered(const Rect& bounds) const {
 }
 
 bool UiCanvas::pressed(const Rect& bounds) const {
-    return hovered(bounds) && (input_.mouse_down(0) || input_.mouse_pressed(0));
+    if (hovered(bounds) && (input_.mouse_down(0) || input_.mouse_pressed(0))) return true;
+    for (const auto& point : input_.touches())
+        if (input_.touch_pressed(point.id) && bounds.contains(point.x, point.y)) return true;
+    return false;
 }
 
 void UiCanvas::hit(const Rect& bounds, UiAction action, const std::string& id, HitKind kind,

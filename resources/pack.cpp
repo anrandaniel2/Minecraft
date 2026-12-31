@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstring>
 #include <fstream>
 #include <limits>
@@ -86,6 +87,14 @@ bool validate_manifest(const std::vector<std::uint8_t>& bytes, PackManifest& man
         if (error) *error = "manifest header requires name and three version numbers";
         return false;
     }
+    for (const auto& component : version->array) {
+        if (component.type != JsonValue::Type::Number || component.number < 0.0 ||
+            component.number > static_cast<double>(std::numeric_limits<int>::max()) ||
+            std::floor(component.number) != component.number) {
+            if (error) *error = "manifest version components must be non-negative integers";
+            return false;
+        }
+    }
     manifest.name = name->text;
     manifest.version = {static_cast<int>(version->array[0].number), static_cast<int>(version->array[1].number),
                         static_cast<int>(version->array[2].number)};
@@ -120,8 +129,7 @@ bool PackManager::load_directory(const std::filesystem::path& path, ResourcePack
     std::string manifest_path = "manifest.json";
     if (!pack.files.count(manifest_path)) {
         for (const auto& [name, bytes] : pack.files) {
-            if (name.size() > 13 && name.ends_with("/manifest.json") &&
-                name.find("/manifest.json", 1) == name.size() - 13) {
+            if (name.size() > 14 && name.ends_with("/manifest.json")) {
                 if (manifest_path != "manifest.json") { if (error) *error = "multiple pack manifests"; return false; }
                 manifest_path = name;
             }
@@ -157,6 +165,7 @@ bool PackManager::load_zip(const std::filesystem::path& path, ResourcePack& pack
             if (error) *error = "invalid ZIP central entry";
             return false;
         }
+        const auto flags = u16(bytes.data() + cursor + 8);
         const auto method = u16(bytes.data() + cursor + 10);
         const auto expected_crc = u32(bytes.data() + cursor + 16);
         const auto compressed_size = u32(bytes.data() + cursor + 20);
@@ -173,13 +182,15 @@ bool PackManager::load_zip(const std::filesystem::path& path, ResourcePack& pack
         const std::string name(reinterpret_cast<const char*>(bytes.data() + cursor + 46), name_length);
         cursor += total;
         if (name.ends_with('/')) continue;
-        if (!safe_name(name) || local_offset + 30 > bytes.size() || u32(bytes.data() + local_offset) != 0x04034b50) {
-            if (error) *error = "unsafe or invalid ZIP local entry";
+        const auto local = static_cast<std::size_t>(local_offset);
+        if ((flags & 1u) != 0 || !safe_name(name) || local > bytes.size() ||
+            bytes.size() - local < 30 || u32(bytes.data() + local) != 0x04034b50) {
+            if (error) *error = "unsafe, encrypted, or invalid ZIP local entry";
             return false;
         }
-        const auto local_name = u16(bytes.data() + local_offset + 26);
-        const auto local_extra = u16(bytes.data() + local_offset + 28);
-        const auto data_offset = static_cast<std::size_t>(local_offset) + 30 + local_name + local_extra;
+        const auto local_name = u16(bytes.data() + local + 26);
+        const auto local_extra = u16(bytes.data() + local + 28);
+        const auto data_offset = local + 30 + local_name + local_extra;
         if (data_offset > bytes.size() || compressed_size > bytes.size() - data_offset) {
             if (error) *error = "truncated ZIP entry data";
             return false;

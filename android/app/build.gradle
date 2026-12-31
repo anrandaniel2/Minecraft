@@ -28,7 +28,6 @@ android {
         release {
             minifyEnabled false
             signingConfig signingConfigs.debug
-            matchingFallbacks = ['debug']
         }
         debug {
             signingConfig signingConfigs.debug

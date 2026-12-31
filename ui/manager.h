@@ -21,6 +21,7 @@ public:
     void set_action_handler(ActionHandler handler) { handler_ = std::move(handler); }
     bool wants_text_input() const { return !model_.focused_field.empty(); }
     std::vector<UiAction> held_actions(const InputState& input) const;
+    bool touch_over_ui(const InputState& input, std::uint32_t pointer_id) const;
     const UiModel& model() const { return model_; }
     UiModel& model() { return model_; }
 
@@ -38,6 +39,7 @@ private:
     ActionHandler handler_;
     std::vector<HitRegion> hits_;
     std::string active_slider_;
+    int active_slider_pointer_ = -1;
     bool quit_armed_ = false;
 };
 

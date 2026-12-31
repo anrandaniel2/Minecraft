@@ -24,6 +24,7 @@ void UiManager::open(Screen screen) {
     model_.screen = screen;
     model_.focused_field.clear();
     active_slider_.clear();
+    active_slider_pointer_ = -1;
 }
 
 void UiManager::go_back() {
@@ -55,6 +56,8 @@ void UiManager::go_back() {
         break;
     }
     model_.focused_field.clear();
+    active_slider_.clear();
+    active_slider_pointer_ = -1;
 }
 
 void UiManager::apply_toggle(const std::string& id) {
@@ -267,6 +270,16 @@ std::vector<UiAction> UiManager::held_actions(const InputState& input) const {
     return result;
 }
 
+bool UiManager::touch_over_ui(const InputState& input, std::uint32_t pointer_id) const {
+    for (const auto& point : input.touches()) {
+        if (point.id != pointer_id || !point.active) continue;
+        for (auto it = hits_.rbegin(); it != hits_.rend(); ++it)
+            if (it->bounds.contains(point.x, point.y)) return true;
+        return false;
+    }
+    return false;
+}
+
 bool UiManager::handle_input(const InputState& input) {
     if (input.pressed(Key::Escape)) {
         if (model_.screen == Screen::Game) activate(UiAction::Pause);
@@ -299,15 +312,30 @@ bool UiManager::handle_input(const InputState& input) {
         }
     }
 
-    if (!input.mouse_down(0)) active_slider_.clear();
+    if (!input.mouse_down(0) && active_slider_pointer_ < 0) active_slider_.clear();
+    for (const auto& point : input.touches()) {
+        if (active_slider_pointer_ >= 0 && !point.active &&
+            point.id == static_cast<std::uint32_t>(active_slider_pointer_)) {
+            active_slider_.clear();
+            active_slider_pointer_ = -1;
+        }
+    }
     bool touch_down = false;
-    for (const auto& point : input.touches()) if (input.touch_pressed(point.id)) touch_down = true;
+    std::uint32_t touch_id = 0;
+    for (const auto& point : input.touches()) {
+        if (input.touch_pressed(point.id)) { touch_down = true; touch_id = point.id; break; }
+    }
     if (input.mouse_pressed(0) || touch_down) {
         float x = input.mouse_x(), y = input.mouse_y();
-        for (const auto& point : input.touches()) if (input.touch_pressed(point.id)) { x = point.x; y = point.y; break; }
+        if (touch_down) {
+            for (const auto& point : input.touches()) {
+                if (input.touch_pressed(point.id)) { x = point.x; y = point.y; break; }
+            }
+        }
         if (const auto* hit = find_hit(x, y)) {
             if (hit->kind == HitKind::Slider) {
                 active_slider_ = hit->id;
+                active_slider_pointer_ = touch_down ? static_cast<int>(touch_id) : -1;
                 set_slider(*hit, x, hit->bounds.width);
                 return true;
             }
@@ -320,7 +348,17 @@ bool UiManager::handle_input(const InputState& input) {
         }
     }
 
-    if (!active_slider_.empty() && input.mouse_down(0)) {
+    if (!active_slider_.empty() && active_slider_pointer_ >= 0) {
+        for (const auto& point : input.touches()) {
+            if (!point.active || point.id != static_cast<std::uint32_t>(active_slider_pointer_)) continue;
+            for (const auto& hit : hits_) {
+                if (hit.id == active_slider_ && hit.kind == HitKind::Slider) {
+                    set_slider(hit, point.x, hit.bounds.width);
+                    return true;
+                }
+            }
+        }
+    } else if (!active_slider_.empty() && input.mouse_down(0)) {
         for (const auto& hit : hits_) {
             if (hit.id == active_slider_ && hit.kind == HitKind::Slider) {
                 set_slider(hit, input.mouse_x(), hit.bounds.width);
