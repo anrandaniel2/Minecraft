@@ -46,10 +46,14 @@ jobs:
           from pathlib import Path
           path = Path('build-output.log')
           if path.exists():
-              lines = path.read_text(errors='replace').splitlines()[-120:]
-              message = '\n'.join(lines)
-              message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
-              print('::error title=Android build failed::' + message)
+              lines = path.read_text(errors='replace').splitlines()
+              selected = lines[:60]
+              selected += [line for line in lines if any(word in line.lower() for word in
+                           ('error', 'failed', 'failure', 'what went wrong', 'caused by', 'could not', 'exception'))][-60:]
+              for start in range(0, len(selected), 20):
+                  message = '\n'.join(selected[start:start + 20])
+                  message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+                  print('::error title=Android build failed::' + message)
           PY
       - name: Upload installable APK
         uses: actions/upload-artifact@v4

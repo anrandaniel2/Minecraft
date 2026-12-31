@@ -4,6 +4,7 @@
 #include "generation/generator.h"
 #include "protocol/bedrock.h"
 #include "renderer/image.h"
+#include "resources/compression.h"
 #include "resources/pack.h"
 #include "resources/texture.h"
 #include "world/chunk.h"
@@ -45,6 +46,64 @@ std::vector<std::uint8_t> bytes_of(const std::string& value) {
 std::vector<std::uint8_t> read_bytes(const std::filesystem::path& path) {
     std::ifstream input(path, std::ios::binary);
     return {std::istreambuf_iterator<char>(input), std::istreambuf_iterator<char>()};
+}
+void put_le16(std::vector<std::uint8_t>& out, std::uint16_t value) {
+    out.push_back(static_cast<std::uint8_t>(value));
+    out.push_back(static_cast<std::uint8_t>(value >> 8));
+}
+void put_le32(std::vector<std::uint8_t>& out, std::uint32_t value) {
+    for (int shift = 0; shift < 32; shift += 8) out.push_back(static_cast<std::uint8_t>(value >> shift));
+}
+struct TestZipEntry {
+    std::string name;
+    std::vector<std::uint8_t> data;
+    bool deflate = false;
+};
+std::vector<std::uint8_t> raw_stored_deflate(const std::vector<std::uint8_t>& data) {
+    std::vector<std::uint8_t> result{0x01};
+    const auto size = static_cast<std::uint16_t>(data.size());
+    put_le16(result, size);
+    put_le16(result, static_cast<std::uint16_t>(~size));
+    result.insert(result.end(), data.begin(), data.end());
+    return result;
+}
+std::vector<std::uint8_t> make_test_zip(const std::vector<TestZipEntry>& entries) {
+    std::vector<std::uint8_t> body, central;
+    for (const auto& entry : entries) {
+        const auto payload = entry.deflate ? raw_stored_deflate(entry.data) : entry.data;
+        const auto crc = obsidian::resources::crc32(entry.data.data(), entry.data.size());
+        const auto local_offset = static_cast<std::uint32_t>(body.size());
+        put_le32(body, 0x04034b50);
+        put_le16(body, 20); put_le16(body, 0); put_le16(body, entry.deflate ? 8 : 0);
+        put_le16(body, 0); put_le16(body, 0); put_le32(body, crc);
+        put_le32(body, static_cast<std::uint32_t>(payload.size()));
+        put_le32(body, static_cast<std::uint32_t>(entry.data.size()));
+        put_le16(body, static_cast<std::uint16_t>(entry.name.size())); put_le16(body, 0);
+        body.insert(body.end(), entry.name.begin(), entry.name.end());
+        body.insert(body.end(), payload.begin(), payload.end());
+        put_le32(central, 0x02014b50);
+        put_le16(central, 20); put_le16(central, 20); put_le16(central, 0);
+        put_le16(central, entry.deflate ? 8 : 0); put_le16(central, 0); put_le16(central, 0);
+        put_le32(central, crc); put_le32(central, static_cast<std::uint32_t>(payload.size()));
+        put_le32(central, static_cast<std::uint32_t>(entry.data.size()));
+        put_le16(central, static_cast<std::uint16_t>(entry.name.size()));
+        put_le16(central, 0); put_le16(central, 0); put_le16(central, 0); put_le16(central, 0);
+        put_le32(central, 0); put_le32(central, local_offset);
+        central.insert(central.end(), entry.name.begin(), entry.name.end());
+    }
+    std::vector<std::uint8_t> result = body;
+    const auto central_offset = static_cast<std::uint32_t>(body.size());
+    result.insert(result.end(), central.begin(), central.end());
+    put_le32(result, 0x06054b50); put_le16(result, 0); put_le16(result, 0);
+    put_le16(result, static_cast<std::uint16_t>(entries.size()));
+    put_le16(result, static_cast<std::uint16_t>(entries.size()));
+    put_le32(result, static_cast<std::uint32_t>(central.size())); put_le32(result, central_offset);
+    put_le16(result, 0);
+    return result;
+}
+void write_bytes(const std::filesystem::path& path, const std::vector<std::uint8_t>& bytes) {
+    std::ofstream output(path, std::ios::binary | std::ios::trunc);
+    output.write(reinterpret_cast<const char*>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
 }
 
 bool test_storage_and_terrain() {
@@ -169,6 +228,32 @@ bool test_resources_and_settings() {
     CHECK(pack.manifest.name == "Test Pack" && pack.read("textures/test.txt") != nullptr);
     CHECK(pack.text("textures/test.txt") == "texture");
     CHECK(!manager.load_directory(root / "missing", pack, &error));
+
+    std::filesystem::create_directories(root / "outer/inner");
+    std::ofstream(root / "outer/inner/manifest.json") << manifest_text;
+    obsidian::resources::ResourcePack nested_pack;
+    CHECK(manager.load_directory(root / "outer", nested_pack, &error));
+    CHECK(nested_pack.manifest.name == "Test Pack");
+
+    const auto zip_path = root / "pack.zip";
+    write_bytes(zip_path, make_test_zip({
+        {"manifest.json", bytes_of(manifest_text), false},
+        {"textures/test.txt", bytes_of("deflated texture"), true},
+    }));
+    obsidian::resources::ResourcePack zipped;
+    CHECK(manager.load_zip(zip_path, zipped, &error));
+    CHECK(zipped.text("textures/test.txt") == "deflated texture");
+    auto malicious_zip = read_bytes(zip_path);
+    std::size_t central = std::string::npos;
+    for (std::size_t i = 0; i + 4 <= malicious_zip.size(); ++i) {
+        if (malicious_zip[i] == 0x50 && malicious_zip[i + 1] == 0x4b &&
+            malicious_zip[i + 2] == 0x01 && malicious_zip[i + 3] == 0x02) { central = i; break; }
+    }
+    CHECK(central != std::string::npos && central + 46 <= malicious_zip.size());
+    for (int i = 0; i < 4; ++i) malicious_zip[central + 42 + i] = 0xff;
+    const auto malicious_path = root / "malicious.zip";
+    write_bytes(malicious_path, malicious_zip);
+    CHECK(!manager.load_zip(malicious_path, zipped, &error));
 
     const std::array<std::uint32_t, 2> pixels{0x11223344u, 0xaabbccdu};
     const auto png_path = root / "texture.png";
