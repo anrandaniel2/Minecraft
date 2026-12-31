@@ -18,12 +18,21 @@ CACHE="$ROOT/.cache"
 TOOLS="$CACHE/tools"
 BUILD_DIR="$CACHE/android/r23-build"
 
+# GitHub token for API calls (avoids rate limits on CI).
+GH_AUTH=()
+if [ -n "${GITHUB_TOKEN:-}" ]; then
+  GH_AUTH=(-H "Authorization: token ${GITHUB_TOKEN}")
+fi
+
+# curl that fails loudly on HTTP errors.
+curl_fail() { curl --fail --silent --show-error "$@"; }
+
 # Locate (or fetch) the extracted NDK r23 from GitHub.
 NDK="$(ls -d "$CACHE"/ndk/android_common_common14-5.15_prebuilts_ndk-r23-*/ 2>/dev/null | head -1 || true)"
 if [ -z "$NDK" ]; then
   echo ">> NDK r23 not found locally; downloading from GitHub..."
   mkdir -p "$CACHE/ndk"
-  curl -sL "https://codeload.github.com/khadas/android_common_common14-5.15_prebuilts_ndk-r23/tar.gz/refs/heads/khadas-vim4-android14" -o "$CACHE/ndk/ndk-r23.tar.gz"
+  curl_fail -L "https://codeload.github.com/khadas/android_common_common14-5.15_prebuilts_ndk-r23/tar.gz/refs/heads/khadas-vim4-android14" -o "$CACHE/ndk/ndk-r23.tar.gz"
   tar -xzf "$CACHE/ndk/ndk-r23.tar.gz" -C "$CACHE/ndk"
   NDK="$(ls -d "$CACHE"/ndk/android_common_common14-5.15_prebuilts_ndk-r23-*/ | head -1)"
 fi
@@ -37,16 +46,32 @@ fetch_tools() {
   if [ ! -x "$AAPT2" ]; then
     echo ">> fetching aapt2 (npm aaptjs3)..."
     mkdir -p "$TOOLS"
-    curl -sL "https://registry.npmjs.org/aaptjs3/-/aaptjs3-2.0.2.tgz" -o "$TOOLS/aaptjs3.tgz"
+    curl_fail -L "https://registry.npmjs.org/aaptjs3/-/aaptjs3-2.0.2.tgz" -o "$TOOLS/aaptjs3.tgz"
     tar -xzf "$TOOLS/aaptjs3.tgz" -C "$TOOLS"
     chmod +x "$AAPT2"
   fi
   if [ ! -f "$ANDROID_JAR" ]; then
     echo ">> fetching android.jar (Sable/android-platforms android-34)..."
     mkdir -p "$TOOLS"
-    SHA=$(curl -s "https://api.github.com/repos/Sable/android-platforms/contents/android-34/android.jar" | python3 -c "import sys,json;print(json.load(sys.stdin)['sha'])")
-    curl -s "https://api.github.com/repos/Sable/android-platforms/git/blobs/$SHA" -o "$TOOLS/androidjar.json"
-    python3 -c "import json,base64;d=json.load(open('$TOOLS/androidjar.json'));open('$ANDROID_JAR','wb').write(base64.b64decode(d['content']))"
+    # Get the blob SHA via the contents API (with auth to avoid rate limits).
+    SHA="$(curl_fail "${GH_AUTH[@]}" "https://api.github.com/repos/Sable/android-platforms/contents/android-34/android.jar" \
+      | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('sha','') or sys.exit('ERROR: no sha in API response: '+str(d)[:200]))")"
+    if [ -z "$SHA" ]; then
+      echo "ERROR: could not resolve android.jar SHA" >&2
+      exit 1
+    fi
+    # Fetch the blob content (base64-encoded) and decode.
+    curl_fail "${GH_AUTH[@]}" "https://api.github.com/repos/Sable/android-platforms/git/blobs/$SHA" -o "$TOOLS/androidjar.json"
+    python3 -c "
+import json, base64, sys
+with open('$TOOLS/androidjar.json') as f:
+    d = json.load(f)
+if 'content' not in d:
+    sys.exit('ERROR: no content in blob response: ' + str(d)[:200])
+with open('$ANDROID_JAR', 'wb') as out:
+    out.write(base64.b64decode(d['content']))
+print('  android.jar: %d bytes' % len(open('$ANDROID_JAR','rb').read()))
+"
   fi
 }
 
