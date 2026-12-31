@@ -62,14 +62,14 @@ jobs:
             curl --fail --silent --show-error -H "Authorization: token $GITHUB_TOKEN" \
               "https://api.github.com/repos/Sable/android-platforms/git/blobs/$SHA" \
               -o "$TOOLS/androidjar.json"
-            python3 -c "
+            python3 - <<'PY'
 import json, base64
-with open('$TOOLS/androidjar.json') as f:
+with open('.cache/tools/androidjar.json') as f:
     d = json.load(f)
-with open('$TOOLS/android.jar', 'wb') as out:
+with open('.cache/tools/android.jar', 'wb') as out:
     out.write(base64.b64decode(d['content']))
-print('android.jar:', len(open('$TOOLS/android.jar','rb').read()), 'bytes')
-"
+print('android.jar:', len(open('.cache/tools/android.jar','rb').read()), 'bytes')
+PY
           fi
 
       - name: Cross-compile libobsidian.so (NDK clang 12, arm64-v8a)
