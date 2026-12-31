@@ -19,12 +19,96 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             cmake openssl python3 curl ca-certificates
+          cmake --version
 
-      - name: Build APK (NDK r23 from GitHub → aapt2 → v1 sign)
+      - name: Download NDK r23 from GitHub
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          bash android-build/build.sh
+          set -euxo pipefail
+          NDK_CACHE=".cache/ndk"
+          mkdir -p "$NDK_CACHE"
+          # Download the NDK tarball committed to the khadas/android NDK repo.
+          curl --fail --silent --show-error --retry 3 -L \
+            "https://codeload.github.com/khadas/android_common_common14-5.15_prebuilts_ndk-r23/tar.gz/refs/heads/khadas-vim4-android14" \
+            -o "$NDK_CACHE/ndk-r23.tar.gz"
+          # Verify the download is a valid gzip before extracting.
+          tar -tzf "$NDK_CACHE/ndk-r23.tar.gz" >/dev/null
+          tar -xzf "$NDK_CACHE/ndk-r23.tar.gz" -C "$NDK_CACHE"
+          echo "NDK_DIR=$NDK_CACHE/$(ls "$NDK_CACHE" | grep '^android_common.*ndk-r23' | head -1)" >> "$GITHUB_ENV"
+
+      - name: Fetch aapt2 + android.jar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NDK_DIR: ${{ env.NDK_DIR }}
+        run: |
+          set -euxo pipefail
+          TOOLS=".cache/tools"
+          mkdir -p "$TOOLS"
+
+          # --- aapt2 (npm aaptjs3) ---
+          if [ ! -x "$TOOLS/package/bin/x64/linux/aapt2" ]; then
+            curl --fail --silent --show-error --retry 3 -L \
+              "https://registry.npmjs.org/aaptjs3/-/aaptjs3-2.0.2.tgz" \
+              -o "$TOOLS/aaptjs3.tgz"
+            tar -xzf "$TOOLS/aaptjs3.tgz" -C "$TOOLS"
+            chmod +x "$TOOLS/package/bin/x64/linux/aapt2"
+          fi
+          "$TOOLS/package/bin/x64/linux/aapt2" version
+
+          # --- android.jar (Sable/android-platforms android-34) ---
+          if [ ! -f "$TOOLS/android.jar" ]; then
+            SHA="$(curl --fail --silent --show-error -H "Authorization: token $GITHUB_TOKEN" \
+              "https://api.github.com/repos/Sable/android-platforms/contents/android-34/android.jar" \
+              | python3 -c "import sys,json; print(json.load(sys.stdin)['sha'])")"
+            curl --fail --silent --show-error -H "Authorization: token $GITHUB_TOKEN" \
+              "https://api.github.com/repos/Sable/android-platforms/git/blobs/$SHA" \
+              -o "$TOOLS/androidjar.json"
+            python3 -c "
+import json, base64
+with open('$TOOLS/androidjar.json') as f:
+    d = json.load(f)
+with open('$TOOLS/android.jar', 'wb') as out:
+    out.write(base64.b64decode(d['content']))
+print('android.jar:', len(open('$TOOLS/android.jar','rb').read()), 'bytes')
+"
+          fi
+
+      - name: Cross-compile libobsidian.so (NDK clang 12, arm64-v8a)
+        env:
+          NDK_DIR: ${{ env.NDK_DIR }}
+        run: |
+          set -euxo pipefail
+          TCFILE="$NDK_DIR/build/cmake/android.toolchain.cmake"
+          BUILD_DIR=".cache/android/r23-build"
+          mkdir -p "$BUILD_DIR"
+          cmake . \
+            -DCMAKE_TOOLCHAIN_FILE="$TCFILE" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-29 \
+            -DANDROID_NATIVE_API_LEVEL=29 \
+            -DOBSIDIAN_ANDROID=ON \
+            -DOBSIDIAN_BUILD_TESTS=OFF -DOBSIDIAN_BUILD_BENCH=OFF \
+            -DCMAKE_BUILD_TYPE=Release \
+            -B "$BUILD_DIR"
+          cmake --build "$BUILD_DIR" --target obsidian -- -j"$(nproc)"
+          mkdir -p .cache/android
+          cp "$BUILD_DIR/libobsidian.so" .cache/android/libobsidian.so
+          "$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf" -d .cache/android/libobsidian.so | grep NEEDED
+
+      - name: Link + sign APK
+        run: |
+          set -euxo pipefail
+          TOOLS=".cache/tools"
+          "$TOOLS/package/bin/x64/linux/aapt2" link \
+            -o ".cache/android/obsidian-unsigned.apk" \
+            --manifest android-build/AndroidManifest.xml \
+            -I "$TOOLS/android.jar" \
+            --min-sdk-version 24 \
+            --target-sdk-version 29 \
+            --version-code 1 \
+            --version-name 1.0
+          python3 android-build/make_apk.py
 
       - name: Verify APK
         run: |
