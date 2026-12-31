@@ -1,0 +1,47 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-arm64-v8a:
+    name: Build arm64-v8a APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake openssl python3 curl ca-certificates
+
+      - name: Build APK (NDK r23 from GitHub → aapt2 → v1 sign)
+        run: |
+          bash android-build/build.sh
+
+      - name: Verify APK
+        run: |
+          python3 - <<'PY'
+          import zipfile, sys
+          apk = "obsidian-release.apk"
+          z = zipfile.ZipFile(apk)
+          names = z.namelist()
+          assert "lib/arm64-v8a/libobsidian.so" in names, "missing arm64-v8a .so"
+          for f in ("META-INF/MANIFEST.MF", "META-INF/CERT.SF", "META-INF/CERT.RSA"):
+              assert f in names, f"missing {f}"
+          so = z.read("lib/arm64-v8a/libobsidian.so")
+          em = int.from_bytes(so[18:20], "little")
+          assert em == 0xB7, f"not arm64 (e_machine={hex(em)})"
+          print(f"APK verified: {len(so)}-byte arm64 .so, v1 signature present")
+          PY
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: obsidian-release-arm64-v8a
+          path: obsidian-release.apk
