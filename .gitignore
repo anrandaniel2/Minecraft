@@ -1,0 +1,29 @@
+# Native build products
+build/
+out/
+ target/
+*.o
+*.a
+*.so
+*.apk
+*.apks
+*.keystore
+*.ppm
+*.png.tmp
+
+# Android/Gradle
+.gradle/
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+**/build/
+
+# Local accounts, worlds, packs and diagnostics
+.local/
+*.log
+*.profraw
+*.trace
+
+# Reference checkouts are development inputs, never deliverables
+cinnabar-reference/
