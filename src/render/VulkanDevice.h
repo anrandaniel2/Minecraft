@@ -26,7 +26,9 @@ struct XlibSurface {
 
 struct VulkanFn {
     PFN_vkGetInstanceProcAddr getInstanceProcAddr = nullptr;
+    PFN_vkGetDeviceProcAddr getDeviceProcAddr = nullptr;
     PFN_vkEnumerateInstanceExtensionProperties enumerateInstanceExtensionProperties = nullptr;
+    PFN_vkEnumerateDeviceExtensionProperties enumerateDeviceExtensionProperties = nullptr;
     PFN_vkCreateInstance createInstance = nullptr;
     PFN_vkDestroyInstance destroyInstance = nullptr;
     PFN_vkEnumeratePhysicalDevices enumeratePhysicalDevices = nullptr;
@@ -120,6 +122,11 @@ struct VulkanFn {
     template <typename T>
     bool load(VkInstance instance, const char* name, T& out) {
         out = reinterpret_cast<T>(getInstanceProcAddr(instance, name));
+        return out != nullptr;
+    }
+    template <typename T>
+    bool loadDev(VkDevice device, const char* name, T& out) {
+        out = reinterpret_cast<T>(getDeviceProcAddr(device, name));
         return out != nullptr;
     }
 };

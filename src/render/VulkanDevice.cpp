@@ -16,7 +16,7 @@ namespace {
 
 #define VK_CHECK(call, msg) do { VkResult r_ = (call); if (r_ != VK_SUCCESS) { Log::error(std::string(msg) + " (VkResult " + std::to_string(r_) + ")"); return false; } } while (0)
 #define LOAD_INST(name) fn_.load(instance_, "vk" #name, fn_.name)
-#define LOAD_DEV(name) fn_.load(instance_, "vk" #name, fn_.name)
+#define LOAD_DEV(name) fn_.loadDev(device_, "vk" #name, fn_.name)
 
 constexpr VkFormat kDepthFormat = VK_FORMAT_D32_SFLOAT;
 
@@ -71,6 +71,8 @@ bool VulkanDevice::loadGlobal() {
 
 bool VulkanDevice::loadInstanceFunctions() {
     bool ok = true;
+    ok &= LOAD_INST(getDeviceProcAddr);
+    ok &= LOAD_INST(enumerateDeviceExtensionProperties);
     ok &= LOAD_INST(destroyInstance);
     ok &= LOAD_INST(enumeratePhysicalDevices);
     ok &= LOAD_INST(getPhysicalDeviceProperties);
@@ -185,6 +187,31 @@ bool VulkanDevice::init(SurfaceKind kind, void* surfaceData, uint32_t width, uin
 #ifdef __ANDROID__
     if (kind == SurfaceKind::Android) exts.push_back(VK_KHR_ANDROID_SURFACE_EXTENSION_NAME);
 #endif
+
+    // Verify each requested extension is actually available before enabling
+    // it; vkCreateInstance fails if any enabled extension is unsupported.
+    {
+        uint32_t availCount = 0;
+        fn_.enumerateInstanceExtensionProperties(nullptr, &availCount, nullptr);
+        std::vector<VkExtensionProperties> avail(availCount);
+        fn_.enumerateInstanceExtensionProperties(nullptr, &availCount, avail.data());
+        std::vector<std::string> availNames;
+        for (auto& p : avail) availNames.emplace_back(p.extensionName);
+        std::vector<const char*> filtered;
+        for (auto* e : exts) {
+            if (std::find(availNames.begin(), availNames.end(), e) != availNames.end()) {
+                filtered.push_back(e);
+            } else {
+                Log::warn("Vulkan extension not available: " + std::string(e));
+            }
+        }
+        exts = std::move(filtered);
+        if (kind != SurfaceKind::Offscreen && exts.empty()) {
+            Log::error("No surface extensions available; renderer unavailable");
+            return false;
+        }
+    }
+
     VkApplicationInfo ai{VK_STRUCTURE_TYPE_APPLICATION_INFO};
     ai.pApplicationName = "Obsidian";
     ai.apiVersion = VK_API_VERSION_1_1;
@@ -247,6 +274,23 @@ bool VulkanDevice::init(SurfaceKind kind, void* surfaceData, uint32_t width, uin
     dci.pQueueCreateInfos = &qci;
     std::vector<const char*> devExts = {VK_KHR_SWAPCHAIN_EXTENSION_NAME};
     if (surface_) {
+        // Verify swapchain extension is available on this device.
+        uint32_t devExtCount = 0;
+        fn_.enumerateDeviceExtensionProperties(phys_, nullptr, &devExtCount, nullptr);
+        std::vector<VkExtensionProperties> devExtProps(devExtCount);
+        fn_.enumerateDeviceExtensionProperties(phys_, nullptr, &devExtCount, devExtProps.data());
+        std::vector<std::string> devAvail;
+        for (auto& p : devExtProps) devAvail.emplace_back(p.extensionName);
+        std::vector<const char*> filteredDev;
+        for (auto* e : devExts) {
+            if (std::find(devAvail.begin(), devAvail.end(), e) != devAvail.end()) {
+                filteredDev.push_back(e);
+            } else {
+                Log::error("Vulkan device extension not available: " + std::string(e));
+            }
+        }
+        devExts = std::move(filteredDev);
+        if (devExts.empty()) { Log::error("Swapchain extension unavailable; renderer cannot present"); return false; }
         dci.enabledExtensionCount = uint32_t(devExts.size());
         dci.ppEnabledExtensionNames = devExts.data();
     }

@@ -12,6 +12,7 @@
 #include <android/input.h>
 #include <android/window.h>
 #include <android/native_window.h>
+#include <android/native_window_jni.h>
 #include <cstdint>
 #include <cstring>
 #include <chrono>
@@ -22,6 +23,25 @@
 #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, LOG_TAG, __VA_ARGS__)
 
 namespace {
+
+// Clear the ANativeWindow to a solid color. Used as a software fallback when
+// the Vulkan renderer is unavailable, so the screen shows the sky color
+// instead of going pure black.
+void clearWindow(ANativeWindow* window, float r, float g, float b) {
+    if (!window) return;
+    ANativeWindow_Buffer buffer{};
+    if (ANativeWindow_lock(window, &buffer, nullptr) != 0) return;
+    if (buffer.format == WINDOW_FORMAT_RGBA_8888 && buffer.bits) {
+        uint32_t color = (uint32_t(uint8_t(r * 255)) << 24) |
+                         (uint32_t(uint8_t(g * 255)) << 16) |
+                         (uint32_t(uint8_t(b * 255)) << 8) | 0xff;
+        auto* p = static_cast<uint32_t*>(buffer.bits);
+        for (uint32_t y = 0; y < buffer.height; ++y) {
+            std::memset(p + size_t(y) * buffer.stride, color, size_t(buffer.stride) * sizeof(uint32_t));
+        }
+    }
+    ANativeWindow_unlockAndPost(window);
+}
 
 struct AndroidState {
     obsidian::game::GameClient client;
@@ -61,6 +81,12 @@ void frameCallback(long, void*) {
     if (dt > 0.25f) dt = 0.25f;
     if (!g_state.running) return;
     g_state.client.update(dt);
+    if (g_state.client.headless()) {
+        // Vulkan unavailable: clear to the sky color so the screen is not
+        // pure black. The actual Vulkan error is in logcat (Log routes there).
+        clearWindow(g_state.window, 0.56f, 0.72f, 0.92f);
+        return;
+    }
     g_state.client.render();
 }
 
@@ -95,7 +121,11 @@ extern "C" JNIEXPORT void ANativeActivity_onNativeWindowCreated(ANativeActivity*
 }
 
 extern "C" JNIEXPORT void ANativeActivity_onNativeWindowRedrawNeeded(ANativeActivity*, ANativeWindow*) {
-    if (!g_state.client.headless()) g_state.client.render();
+    if (g_state.client.headless()) {
+        clearWindow(g_state.window, 0.56f, 0.72f, 0.92f);
+        return;
+    }
+    g_state.client.render();
 }
 
 extern "C" JNIEXPORT void ANativeActivity_onStart(ANativeActivity*) {
