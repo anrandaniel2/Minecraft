@@ -282,6 +282,8 @@ bool test_resources_and_settings() {
 }
 
 bool test_input() {
+    CHECK(obsidian::key_from_name("RightAlt") == obsidian::Key::RightAlt);
+    CHECK(obsidian::key_name(obsidian::Key::RightAlt) == "Right Alt");
     obsidian::InputState input;
     obsidian::InputEvent event;
     event.type = obsidian::InputEventType::TouchDown;

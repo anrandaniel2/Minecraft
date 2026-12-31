@@ -40,6 +40,6 @@ The release configuration currently uses the Android debug signing configuration
 
 ## Not yet complete
 
-This is not yet a complete playable Bedrock client. Bedrock Microsoft authentication, encryption, connected RakNet framing, game packet synchronization, resource-pack transfer/activation, real Vulkan rendering, textures/models/sounds from packs, particles, advanced lighting/shadows, and full entity/combat synchronization remain unfinished. The Android APK still requires a successful CI build and installation/launch/gameplay testing on a device or emulator. No FPS, memory, battery, or mobile-performance claim is made without measurements.
+This is not yet a complete playable Bedrock client. Bedrock Microsoft authentication, encryption, connected RakNet framing, game packet synchronization, resource-pack transfer/activation, real Vulkan rendering, textures/models/sounds from packs, particles, advanced lighting/shadows, and full entity/combat synchronization remain unfinished. The Android workflow has produced an uploadable release APK artifact in CI, but the APK still requires installation/launch/gameplay testing on a device or emulator; a successful build alone does not validate those behaviors. No FPS, memory, battery, or mobile-performance claim is made without measurements.
 
 The Cinnabar reference was inspected for architecture and UI behavior. Cinnabar is distributed under PolyForm Noncommercial 1.0.0; Obsidian's native implementation is original and does not copy its Rust client or assets.
