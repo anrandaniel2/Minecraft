@@ -28,6 +28,32 @@ if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
 endif()
 
 # OBS_CORE_SOURCES at CMakeLists.txt:51 (file)
+file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/user/Minecraft/client/*.cpp")
+set(OLD_GLOB
+  "/home/user/Minecraft/client/client_game.cpp"
+  )
+if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
+  message("-- GLOB mismatch!")
+  set(NEW_ONLY ${NEW_GLOB})
+  set(OLD_ONLY ${OLD_GLOB})
+  list(REMOVE_ITEM NEW_ONLY ${OLD_GLOB})
+  list(REMOVE_ITEM OLD_ONLY ${NEW_GLOB})
+  if(NEW_ONLY)
+    message("The following files were added:")
+    foreach(VAR_FILE IN LISTS NEW_ONLY)
+      message("  +${VAR_FILE}")
+    endforeach()
+  endif()
+  if(OLD_ONLY)
+    message("The following files were removed:")
+    foreach(VAR_FILE IN LISTS OLD_ONLY)
+      message("  -${VAR_FILE}")
+    endforeach()
+  endif()
+  file(TOUCH_NOCREATE "/home/user/Minecraft/build/CMakeFiles/cmake.verify_globs")
+endif()
+
+# OBS_CORE_SOURCES at CMakeLists.txt:51 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/user/Minecraft/engine/*.cpp")
 set(OLD_GLOB
   "/home/user/Minecraft/engine/core/build_info.cpp"
@@ -168,6 +194,7 @@ endif()
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/user/Minecraft/networking/*.cpp")
 set(OLD_GLOB
   "/home/user/Minecraft/networking/bedrock/bedrock_session.cpp"
+  "/home/user/Minecraft/networking/bedrock/chunk_stream.cpp"
   "/home/user/Minecraft/networking/bedrock/entity_sync.cpp"
   "/home/user/Minecraft/networking/raknet/raknet_client.cpp"
   "/home/user/Minecraft/networking/raknet/udp_transport.cpp"
@@ -220,12 +247,13 @@ if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   file(TOUCH_NOCREATE "/home/user/Minecraft/build/CMakeFiles/cmake.verify_globs")
 endif()
 
-# OBS_TEST_SOURCES at CMakeLists.txt:79 (file)
+# OBS_TEST_SOURCES at CMakeLists.txt:80 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/user/Minecraft/tests/*.cpp")
 set(OLD_GLOB
   "/home/user/Minecraft/tests/main.cpp"
   "/home/user/Minecraft/tests/test_bedrock_session.cpp"
   "/home/user/Minecraft/tests/test_chunk_decoder.cpp"
+  "/home/user/Minecraft/tests/test_client_game.cpp"
   "/home/user/Minecraft/tests/test_engine.cpp"
   "/home/user/Minecraft/tests/test_entities.cpp"
   "/home/user/Minecraft/tests/test_gameplay.cpp"

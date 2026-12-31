@@ -88,6 +88,10 @@ public:
     }
 
     ~ThreadPool() {
+        {
+            std::lock_guard<std::mutex> lk(mtx_);
+            while (!queue_.empty()) queue_.pop(); // discard pending jobs
+        }
         stop_.store(true);
         cv_.notify_all();
         for (auto& t : threads_) if (t.joinable()) t.join();

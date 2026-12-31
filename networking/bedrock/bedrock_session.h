@@ -64,6 +64,9 @@ public:
     // Send the login: connection request blob (auth JWT payload; offline client
     // supplies a locally-built minimal blob until auth integration lands).
     void login(const std::vector<uint8_t>& connectionRequest);
+    // Defer the login until the RakNet connection is up.
+    void set_deferred_login(const std::vector<uint8_t>& connectionRequest);
+    void send_deferred_login();
     void disconnect(const std::string& reason);
     void tick(uint64_t nowMs);
 
@@ -94,6 +97,7 @@ public:
 private:
     void handle_game_packet(const std::vector<uint8_t>& payload);
     void handle_game_packet_body(uint32_t id, const uint8_t* data, size_t size);
+    void send_login_sequence();
 
     raknet::RakClient& rak_;
     CompressionState compression_;
@@ -101,7 +105,8 @@ private:
     GameInfo game_{};
     uint64_t runtimeId_ = 0;
     std::string lastDisconnect_;
-    std::vector<uint8_t> loginBlob_; // connection request, sent after NetworkSettings
+    std::vector<uint8_t> login_blob_;    // connection request, sent after NetworkSettings
+    bool login_deferred_ = false;       // login held until RakNet connects
 };
 
 } // namespace obsidian::net::bedrock

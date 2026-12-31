@@ -58,6 +58,15 @@ build CMakeFiles/obsidian_core.dir/audio/audio_engine.cpp.o: CXX_COMPILER__obsid
   OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/audio
   TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
 
+build CMakeFiles/obsidian_core.dir/client/client_game.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/client/client_game.cpp || cmake_object_order_depends_target_obsidian_core
+  CONFIG = RelWithDebInfo
+  DEP_FILE = CMakeFiles/obsidian_core.dir/client/client_game.cpp.o.d
+  FLAGS = -O2 -g -DNDEBUG -std=c++20 -Wall -Wextra
+  INCLUDES = -I/home/user/Minecraft
+  OBJECT_DIR = CMakeFiles/obsidian_core.dir
+  OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/client
+  TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
+
 build CMakeFiles/obsidian_core.dir/engine/core/build_info.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/engine/core/build_info.cpp || cmake_object_order_depends_target_obsidian_core
   CONFIG = RelWithDebInfo
   DEP_FILE = CMakeFiles/obsidian_core.dir/engine/core/build_info.cpp.o.d
@@ -151,6 +160,15 @@ build CMakeFiles/obsidian_core.dir/gameplay/player/player.cpp.o: CXX_COMPILER__o
 build CMakeFiles/obsidian_core.dir/networking/bedrock/bedrock_session.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/networking/bedrock/bedrock_session.cpp || cmake_object_order_depends_target_obsidian_core
   CONFIG = RelWithDebInfo
   DEP_FILE = CMakeFiles/obsidian_core.dir/networking/bedrock/bedrock_session.cpp.o.d
+  FLAGS = -O2 -g -DNDEBUG -std=c++20 -Wall -Wextra
+  INCLUDES = -I/home/user/Minecraft
+  OBJECT_DIR = CMakeFiles/obsidian_core.dir
+  OBJECT_FILE_DIR = CMakeFiles/obsidian_core.dir/networking/bedrock
+  TARGET_SUPPORT_DIR = CMakeFiles/obsidian_core.dir
+
+build CMakeFiles/obsidian_core.dir/networking/bedrock/chunk_stream.cpp.o: CXX_COMPILER__obsidian_core_unscanned_RelWithDebInfo /home/user/Minecraft/networking/bedrock/chunk_stream.cpp || cmake_object_order_depends_target_obsidian_core
+  CONFIG = RelWithDebInfo
+  DEP_FILE = CMakeFiles/obsidian_core.dir/networking/bedrock/chunk_stream.cpp.o.d
   FLAGS = -O2 -g -DNDEBUG -std=c++20 -Wall -Wextra
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
@@ -291,7 +309,7 @@ build CMakeFiles/obsidian_core.dir/world/meshing/section_mesher.cpp.o: CXX_COMPI
 #############################################
 # Link the static library libobsidian_core.a
 
-build libobsidian_core.a: CXX_STATIC_LIBRARY_LINKER__obsidian_core_RelWithDebInfo CMakeFiles/obsidian_core.dir/audio/audio_engine.cpp.o CMakeFiles/obsidian_core.dir/engine/core/build_info.cpp.o CMakeFiles/obsidian_core.dir/engine/core/encoding/inflate.cpp.o CMakeFiles/obsidian_core.dir/engine/logging/logger.cpp.o CMakeFiles/obsidian_core.dir/gameplay/entities/entity.cpp.o CMakeFiles/obsidian_core.dir/gameplay/interaction/block_interaction.cpp.o CMakeFiles/obsidian_core.dir/gameplay/inventory/inventory.cpp.o CMakeFiles/obsidian_core.dir/gameplay/mobile/adaptive_view.cpp.o CMakeFiles/obsidian_core.dir/gameplay/mobile/lod.cpp.o CMakeFiles/obsidian_core.dir/gameplay/physics/collision.cpp.o CMakeFiles/obsidian_core.dir/gameplay/player/player.cpp.o CMakeFiles/obsidian_core.dir/networking/bedrock/bedrock_session.cpp.o CMakeFiles/obsidian_core.dir/networking/bedrock/entity_sync.cpp.o CMakeFiles/obsidian_core.dir/networking/raknet/raknet_client.cpp.o CMakeFiles/obsidian_core.dir/networking/raknet/udp_transport.cpp.o CMakeFiles/obsidian_core.dir/resources/png_image.cpp.o CMakeFiles/obsidian_core.dir/resources/resource_pack.cpp.o CMakeFiles/obsidian_core.dir/ui/json/json_value.cpp.o CMakeFiles/obsidian_core.dir/ui/jsonui/json_ui.cpp.o CMakeFiles/obsidian_core.dir/world/biomes/biome.cpp.o CMakeFiles/obsidian_core.dir/world/blocks/block_registry.cpp.o CMakeFiles/obsidian_core.dir/world/chunks/chunk_decoder.cpp.o CMakeFiles/obsidian_core.dir/world/lighting/light_propagator.cpp.o CMakeFiles/obsidian_core.dir/world/meshing/block_geometry.cpp.o CMakeFiles/obsidian_core.dir/world/meshing/chunk_pipeline.cpp.o CMakeFiles/obsidian_core.dir/world/meshing/section_mesher.cpp.o
+build libobsidian_core.a: CXX_STATIC_LIBRARY_LINKER__obsidian_core_RelWithDebInfo CMakeFiles/obsidian_core.dir/audio/audio_engine.cpp.o CMakeFiles/obsidian_core.dir/client/client_game.cpp.o CMakeFiles/obsidian_core.dir/engine/core/build_info.cpp.o CMakeFiles/obsidian_core.dir/engine/core/encoding/inflate.cpp.o CMakeFiles/obsidian_core.dir/engine/logging/logger.cpp.o CMakeFiles/obsidian_core.dir/gameplay/entities/entity.cpp.o CMakeFiles/obsidian_core.dir/gameplay/interaction/block_interaction.cpp.o CMakeFiles/obsidian_core.dir/gameplay/inventory/inventory.cpp.o CMakeFiles/obsidian_core.dir/gameplay/mobile/adaptive_view.cpp.o CMakeFiles/obsidian_core.dir/gameplay/mobile/lod.cpp.o CMakeFiles/obsidian_core.dir/gameplay/physics/collision.cpp.o CMakeFiles/obsidian_core.dir/gameplay/player/player.cpp.o CMakeFiles/obsidian_core.dir/networking/bedrock/bedrock_session.cpp.o CMakeFiles/obsidian_core.dir/networking/bedrock/chunk_stream.cpp.o CMakeFiles/obsidian_core.dir/networking/bedrock/entity_sync.cpp.o CMakeFiles/obsidian_core.dir/networking/raknet/raknet_client.cpp.o CMakeFiles/obsidian_core.dir/networking/raknet/udp_transport.cpp.o CMakeFiles/obsidian_core.dir/resources/png_image.cpp.o CMakeFiles/obsidian_core.dir/resources/resource_pack.cpp.o CMakeFiles/obsidian_core.dir/ui/json/json_value.cpp.o CMakeFiles/obsidian_core.dir/ui/jsonui/json_ui.cpp.o CMakeFiles/obsidian_core.dir/world/biomes/biome.cpp.o CMakeFiles/obsidian_core.dir/world/blocks/block_registry.cpp.o CMakeFiles/obsidian_core.dir/world/chunks/chunk_decoder.cpp.o CMakeFiles/obsidian_core.dir/world/lighting/light_propagator.cpp.o CMakeFiles/obsidian_core.dir/world/meshing/block_geometry.cpp.o CMakeFiles/obsidian_core.dir/world/meshing/chunk_pipeline.cpp.o CMakeFiles/obsidian_core.dir/world/meshing/section_mesher.cpp.o
   CONFIG = RelWithDebInfo
   LANGUAGE_COMPILE_FLAGS = -O2 -g -DNDEBUG
   OBJECT_DIR = CMakeFiles/obsidian_core.dir
@@ -331,6 +349,15 @@ build CMakeFiles/obsidian_tests.dir/tests/test_bedrock_session.cpp.o: CXX_COMPIL
 build CMakeFiles/obsidian_tests.dir/tests/test_chunk_decoder.cpp.o: CXX_COMPILER__obsidian_tests_unscanned_RelWithDebInfo /home/user/Minecraft/tests/test_chunk_decoder.cpp || cmake_object_order_depends_target_obsidian_tests
   CONFIG = RelWithDebInfo
   DEP_FILE = CMakeFiles/obsidian_tests.dir/tests/test_chunk_decoder.cpp.o.d
+  FLAGS = -O2 -g -DNDEBUG -std=c++20 -Wall -Wextra
+  INCLUDES = -I/home/user/Minecraft
+  OBJECT_DIR = CMakeFiles/obsidian_tests.dir
+  OBJECT_FILE_DIR = CMakeFiles/obsidian_tests.dir/tests
+  TARGET_SUPPORT_DIR = CMakeFiles/obsidian_tests.dir
+
+build CMakeFiles/obsidian_tests.dir/tests/test_client_game.cpp.o: CXX_COMPILER__obsidian_tests_unscanned_RelWithDebInfo /home/user/Minecraft/tests/test_client_game.cpp || cmake_object_order_depends_target_obsidian_tests
+  CONFIG = RelWithDebInfo
+  DEP_FILE = CMakeFiles/obsidian_tests.dir/tests/test_client_game.cpp.o.d
   FLAGS = -O2 -g -DNDEBUG -std=c++20 -Wall -Wextra
   INCLUDES = -I/home/user/Minecraft
   OBJECT_DIR = CMakeFiles/obsidian_tests.dir
@@ -453,7 +480,7 @@ build CMakeFiles/obsidian_tests.dir/tests/test_world.cpp.o: CXX_COMPILER__obsidi
 #############################################
 # Link the executable obsidian_tests
 
-build obsidian_tests: CXX_EXECUTABLE_LINKER__obsidian_tests_RelWithDebInfo CMakeFiles/obsidian_tests.dir/tests/main.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_bedrock_session.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_chunk_decoder.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_engine.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_entities.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_gameplay.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_inflate.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_lighting.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_math.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_meshing.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_mobile.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_raknet.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_resources.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_ui.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_world.cpp.o | libobsidian_core.a || libobsidian_core.a
+build obsidian_tests: CXX_EXECUTABLE_LINKER__obsidian_tests_RelWithDebInfo CMakeFiles/obsidian_tests.dir/tests/main.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_bedrock_session.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_chunk_decoder.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_client_game.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_engine.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_entities.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_gameplay.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_inflate.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_lighting.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_math.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_meshing.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_mobile.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_raknet.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_resources.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_ui.cpp.o CMakeFiles/obsidian_tests.dir/tests/test_world.cpp.o | libobsidian_core.a || libobsidian_core.a
   CONFIG = RelWithDebInfo
   FLAGS = -O2 -g -DNDEBUG
   LINK_LIBRARIES = libobsidian_core.a

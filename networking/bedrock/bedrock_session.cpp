@@ -93,17 +93,28 @@ void BedrockSession::send_chat(const std::string& message) {
 }
 
 void BedrockSession::login(const std::vector<uint8_t>& connectionRequest) {
-    ByteWriter p;
-    write_login(p, kBedrockProtocolVersion, connectionRequest);
-    send(IDRequestNetworkSettings, [&] {
-        ByteWriter rns;
-        write_request_network_settings(rns, kBedrockProtocolVersion);
-        return rns.data();
-    }());
-    // The Login itself goes out after NetworkSettings (compression active);
-    // stash the blob for the NetworkSettings handler.
-    loginBlob_ = connectionRequest;
+    login_blob_ = connectionRequest;
+    send_login_sequence();
     state_ = State::LoginSent;
+}
+
+void BedrockSession::set_deferred_login(const std::vector<uint8_t>& connectionRequest) {
+    login_deferred_ = true;
+    login_blob_ = connectionRequest;
+}
+
+void BedrockSession::send_deferred_login() {
+    if (!login_deferred_) return;
+    login_deferred_ = false;
+    login(login_blob_);
+}
+
+void BedrockSession::send_login_sequence() {
+    // RequestNetworkSettings first; the NetworkSettings reply handler sends
+    // the actual Login packet once compression is negotiated.
+    ByteWriter rns;
+    write_request_network_settings(rns, kBedrockProtocolVersion);
+    send(IDRequestNetworkSettings, rns.data());
 }
 
 void BedrockSession::disconnect(const std::string& reason) {
@@ -137,7 +148,7 @@ void BedrockSession::handle_game_packet_body(uint32_t id, const uint8_t* data, s
             compression_.algorithm = ns.compressionAlgorithm;
             // Login follows once compression is negotiated.
             ByteWriter p;
-            write_login(p, kBedrockProtocolVersion, loginBlob_);
+            write_login(p, kBedrockProtocolVersion, login_blob_);
             send(IDLogin, p.data());
             return;
         }

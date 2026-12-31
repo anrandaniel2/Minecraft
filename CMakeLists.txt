@@ -59,6 +59,7 @@ file(GLOB_RECURSE OBS_CORE_SOURCES
   "${CMAKE_CURRENT_SOURCE_DIR}/graphics/lighting/*.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/resources/*.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/audio/*.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/client/*.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/ui/json/*.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/ui/jsonui/*.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/ui/runtime/*.cpp"
@@ -81,6 +82,7 @@ if(OBS_BUILD_TESTS)
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp")
   add_executable(obsidian_tests ${OBS_TEST_SOURCES})
   target_link_libraries(obsidian_tests PRIVATE obsidian_core)
+
   add_test(NAME obsidian_tests COMMAND obsidian_tests)
 endif()
 

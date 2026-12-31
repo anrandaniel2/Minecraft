@@ -15,7 +15,7 @@
 #include "engine/threading/thread_pool.h"
 
 #include <unordered_map>
-#include <mutex>
+#include <shared_mutex>
 #include <vector>
 #include <cstdint>
 
@@ -27,19 +27,19 @@ public:
 
     // --- Column lifecycle ----------------------------------------------------
     ChunkColumn* column(int cx, int cz) {
-        std::lock_guard<std::mutex> g(mtx_);
+        std::shared_lock<std::shared_mutex> g(mtx_);
         auto it = columns_.find(chunk_key(cx, cz));
         return it == columns_.end() ? nullptr : &it->second;
     }
     const ChunkColumn* column(int cx, int cz) const {
-        std::lock_guard<std::mutex> g(mtx_);
+        std::shared_lock<std::shared_mutex> g(mtx_);
         auto it = columns_.find(chunk_key(cx, cz));
         return it == columns_.end() ? nullptr : &it->second;
     }
 
     // Get or create an (Absent) column so decode can populate it in place.
     ChunkColumn& get_or_create(int cx, int cz) {
-        std::lock_guard<std::mutex> g(mtx_);
+        std::unique_lock<std::shared_mutex> g(mtx_);
         auto key = chunk_key(cx, cz);
         auto it = columns_.find(key);
         if (it != columns_.end()) return it->second;
@@ -50,12 +50,12 @@ public:
     }
 
     void unload(int cx, int cz) {
-        std::lock_guard<std::mutex> g(mtx_);
+        std::unique_lock<std::shared_mutex> g(mtx_);
         columns_.erase(chunk_key(cx, cz));
     }
 
     size_t resident_count() const {
-        std::lock_guard<std::mutex> g(mtx_);
+        std::shared_lock<std::shared_mutex> g(mtx_);
         return columns_.size();
     }
 
@@ -117,7 +117,7 @@ public:
     }
 
 private:
-    mutable std::mutex mtx_;
+    mutable std::shared_mutex mtx_;
     std::unordered_map<uint64_t, ChunkColumn> columns_;
     threading::MPMCQueue<ChunkPos> requests_{1024};
 };

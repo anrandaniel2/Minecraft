@@ -40,6 +40,9 @@ public:
     const ColumnMesh* published(int cx, int cz) const;
 
     size_t published_count() const;
+
+    // Block until all in-flight mesh jobs complete (for clean shutdown).
+    void wait_idle();
     size_t in_flight() const { return inFlight_.load(); }
     uint64_t revision() const { return revision_.load(); }
 

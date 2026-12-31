@@ -4,6 +4,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <thread>
+#include <chrono>
 
 namespace obsidian::world {
 namespace {
@@ -93,6 +95,11 @@ void ChunkMeshPipeline::evict_far(int camChunkX, int camChunkZ) {
         else
             ++it;
     }
+}
+
+void ChunkMeshPipeline::wait_idle() {
+    while (inFlight_.load() != 0)
+        std::this_thread::sleep_for(std::chrono::milliseconds(2));
 }
 
 const ColumnMesh* ChunkMeshPipeline::published(int cx, int cz) const {

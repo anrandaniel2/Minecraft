@@ -30,11 +30,12 @@ void AdaptiveController::set_in_flight(size_t n) {
 
 AdaptiveState AdaptiveController::on_frame(double frameMs) {
     // Push into the ring window.
-    window_[ringPos_ % (int)sizeof(window_)] = frameMs;
+    constexpr size_t kWindowLen = 256;
+    window_[ringPos_ % (int)kWindowLen] = frameMs;
     ++ringPos_;
-    if (ringPos_ > (int)sizeof(window_)) windowFull_ = true;
+    if (ringPos_ > (int)kWindowLen) windowFull_ = true;
 
-    size_t count = windowFull_ ? sizeof(window_) : (size_t)(ringPos_);
+    size_t count = windowFull_ ? kWindowLen : (size_t)(ringPos_);
     double sum = 0;
     for (size_t i = 0; i < count; ++i) sum += window_[i];
     double avg = sum / (double)count;
