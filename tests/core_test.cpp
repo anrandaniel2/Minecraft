@@ -216,7 +216,9 @@ bool test_input() {
     CHECK(input.touch_dx(2) == 0.0f && input.touch_dy(2) == 0.0f);
     event.type = obsidian::InputEventType::TouchUp;
     input.handle(event);
-    CHECK(!input.touches()[2].active);
+    CHECK(!input.touches()[2].active && input.touch_released(2));
+    input.end_frame();
+    CHECK(!input.touch_released(2));
     return true;
 }
 

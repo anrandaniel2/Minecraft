@@ -54,6 +54,7 @@ public:
     bool mouse_down(int button) const;
     bool mouse_pressed(int button) const;
     bool touch_pressed(std::uint32_t id) const;
+    bool touch_released(std::uint32_t id) const;
     float touch_dx(std::uint32_t id) const;
     float touch_dy(std::uint32_t id) const;
     const std::array<TouchPoint, 16>& touches() const { return touches_; }
@@ -70,6 +71,7 @@ private:
     std::array<bool, 8> mouse_pressed_{};
     std::array<TouchPoint, 16> touches_{};
     std::array<bool, 16> touch_pressed_{};
+    std::array<bool, 16> touch_released_{};
     std::array<float, 16> touch_dx_{};
     std::array<float, 16> touch_dy_{};
     float mouse_x_ = 0.0f;

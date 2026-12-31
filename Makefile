@@ -1,7 +1,7 @@
 CXX ?= g++
 CPPFLAGS ?= -I.
-CXXFLAGS ?= -std=c++20 -O2 -g -Wall -Wextra -Wpedantic -pthread
-LDFLAGS ?= -pthread
+CXXFLAGS ?= -std=c++20 -O2 -g -Wall -Wextra -Wpedantic -pthread -MMD -MP
+LDFLAGS ?= -pthread -ldl
 BUILD_DIR ?= build
 SOURCES := $(shell find engine renderer world chunks generation meshing gameplay physics entities inventory network protocol resources audio ui platform -name '*.cpp' -not -path 'platform/android/*' -not -path 'platform/main.cpp' | sort)
 TEST_SOURCES := $(shell find tests -name '*_test.cpp' | sort)

@@ -38,6 +38,19 @@ jobs:
           name: obsidian-android-build-log
           path: android/build-output.log
           if-no-files-found: warn
+      - name: Report Android compiler diagnostics
+        if: failure()
+        working-directory: android
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path('build-output.log')
+          if path.exists():
+              lines = path.read_text(errors='replace').splitlines()[-120:]
+              message = '\n'.join(lines)
+              message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+              print('::error title=Android build failed::' + message)
+          PY
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:

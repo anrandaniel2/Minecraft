@@ -63,6 +63,9 @@ void InputState::handle(const InputEvent& event) {
             touch_dx_[event.pointer_id] = 0.0f;
             touch_dy_[event.pointer_id] = 0.0f;
             touch_pressed_[event.pointer_id] = true;
+            touch_released_[event.pointer_id] = false;
+        } else if (event.type == InputEventType::TouchUp) {
+            touch_released_[event.pointer_id] = true;
         }
         point.x = event.x;
         point.y = event.y;
@@ -86,6 +89,7 @@ void InputState::end_frame() {
     released_.fill(false);
     mouse_pressed_.fill(false);
     touch_pressed_.fill(false);
+    touch_released_.fill(false);
     touch_dx_.fill(0.0f);
     touch_dy_.fill(0.0f);
     mouse_dx_ = 0.0f;
@@ -106,6 +110,9 @@ bool InputState::mouse_pressed(int button) const {
 bool InputState::touch_pressed(std::uint32_t id) const {
     return id < touch_pressed_.size() && touch_pressed_[id];
 }
+bool InputState::touch_released(std::uint32_t id) const {
+    return id < touch_released_.size() && touch_released_[id];
+}
 float InputState::touch_dx(std::uint32_t id) const {
     return id < touch_dx_.size() ? touch_dx_[id] : 0.0f;
 }
@@ -119,6 +126,7 @@ void InputState::clear() {
     mouse_down_.fill(false);
     mouse_pressed_.fill(false);
     touch_pressed_.fill(false);
+    touch_released_.fill(false);
     touch_dx_.fill(0.0f);
     touch_dy_.fill(0.0f);
     for (auto& point : touches_) point.active = false;

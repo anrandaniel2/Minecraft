@@ -313,12 +313,10 @@ bool UiManager::handle_input(const InputState& input) {
     }
 
     if (!input.mouse_down(0) && active_slider_pointer_ < 0) active_slider_.clear();
-    for (const auto& point : input.touches()) {
-        if (active_slider_pointer_ >= 0 && !point.active &&
-            point.id == static_cast<std::uint32_t>(active_slider_pointer_)) {
-            active_slider_.clear();
-            active_slider_pointer_ = -1;
-        }
+    if (active_slider_pointer_ >= 0 &&
+        input.touch_released(static_cast<std::uint32_t>(active_slider_pointer_))) {
+        active_slider_.clear();
+        active_slider_pointer_ = -1;
     }
     bool touch_down = false;
     std::uint32_t touch_id = 0;
