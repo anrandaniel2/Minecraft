@@ -10,6 +10,8 @@ jobs:
   build-arm64-v8a:
     name: Build arm64-v8a APK
     runs-on: ubuntu-latest
+    env:
+      NDK_DIR: .cache/ndk/android_common_common14-5.15_prebuilts_ndk-r23-khadas-vim4-android14
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,21 +28,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euxo pipefail
-          NDK_CACHE=".cache/ndk"
-          mkdir -p "$NDK_CACHE"
-          # Download the NDK tarball committed to the khadas/android NDK repo.
+          mkdir -p .cache/ndk
           curl --fail --silent --show-error --retry 3 -L \
             "https://codeload.github.com/khadas/android_common_common14-5.15_prebuilts_ndk-r23/tar.gz/refs/heads/khadas-vim4-android14" \
-            -o "$NDK_CACHE/ndk-r23.tar.gz"
-          # Verify the download is a valid gzip before extracting.
-          tar -tzf "$NDK_CACHE/ndk-r23.tar.gz" >/dev/null
-          tar -xzf "$NDK_CACHE/ndk-r23.tar.gz" -C "$NDK_CACHE"
-          echo "NDK_DIR=$NDK_CACHE/$(ls "$NDK_CACHE" | grep '^android_common.*ndk-r23' | head -1)" >> "$GITHUB_ENV"
+            -o .cache/ndk/ndk-r23.tar.gz
+          tar -tzf .cache/ndk/ndk-r23.tar.gz >/dev/null
+          tar -xzf .cache/ndk/ndk-r23.tar.gz -C .cache/ndk
+          test -f "$NDK_DIR/build/cmake/android.toolchain.cmake"
 
       - name: Fetch aapt2 + android.jar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NDK_DIR: ${{ env.NDK_DIR }}
         run: |
           set -euxo pipefail
           TOOLS=".cache/tools"
@@ -75,8 +73,6 @@ print('android.jar:', len(open('$TOOLS/android.jar','rb').read()), 'bytes')
           fi
 
       - name: Cross-compile libobsidian.so (NDK clang 12, arm64-v8a)
-        env:
-          NDK_DIR: ${{ env.NDK_DIR }}
         run: |
           set -euxo pipefail
           TCFILE="$NDK_DIR/build/cmake/android.toolchain.cmake"
